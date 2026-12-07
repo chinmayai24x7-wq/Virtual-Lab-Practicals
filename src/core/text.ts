@@ -10,6 +10,8 @@ export function normText(s: string): string {
     .replace(/rho|ρ/g, 'ρ')
     .replace(/['’′`]|prime/g, '′')
     .replace(/\^2|²/g, '2')
+    .replace(/degrees?|deg\b/g, '°')
+    .replace(/hertz/g, 'hz')
     .replace(/ohms?|Ω|Ω/gi, 'ω')
     .replace(/⁻¹|\^-1/g, '-1')
     .replace(/\[/g, '(').replace(/\]/g, ')')

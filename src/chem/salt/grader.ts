@@ -8,8 +8,8 @@ import { runTest, type TestId } from './tests'
 export type SaltRecord = { prelim: string[]; anion: string; cation: string; anionGroup: string; cationGroup: string; anionConfirm: string; cationConfirm: string }
 
 const ROMAN: Record<string, number> = { '0': 0, '1': 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 6, zero: 0, i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6 }
-const norm = (s: string) => s.toLowerCase().replace(/group|[\s().^+\-_]/g, '').replace(/\u207b|\u00b2|\u00b3|\u207a/g, '')
-function groupNum(s: string): number | null { const k = norm(s); return k in ROMAN ? ROMAN[k] : null }
+const norm = (s: string) => s.toLowerCase().replace(/\bions?\b/g, '').replace(/[\s().^_]/g, '').replace(/[\u207b\u207a\u00b2\u00b3]/g, '').replace(/\d*[+-]+$/, '')
+function groupNum(s: string): number | null { const k = s.toLowerCase().replace(/group|[\s().^+\-_]/g, ''); return k in ROMAN ? ROMAN[k] : null }
 
 const ANION_ALIASES: Record<AnionId, string[]> = { CO3: ['co3', 'carbonate'], Cl: ['cl', 'chloride'], Br: ['br', 'bromide'], NO3: ['no3', 'nitrate'], SO4: ['so4', 'sulphate', 'sulfate'] }
 const CATION_ALIASES: Record<CationId, string[]> = { NH4: ['nh4', 'ammonium'], Al: ['al', 'aluminium', 'aluminum'], Zn: ['zn', 'zinc'], Mn: ['mn', 'manganese'], Ba: ['ba', 'barium'], Sr: ['sr', 'strontium'], Ca: ['ca', 'calcium'], Mg: ['mg', 'magnesium'] }

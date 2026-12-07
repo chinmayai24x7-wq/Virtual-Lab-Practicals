@@ -24,6 +24,10 @@ export function TextField({ label, value, onChange, rows = 3, symbols, placehold
     </label>
   )
 }
+export function DiagramField({ labels, onChange }: { labels: string[]; onChange: (l: string[]) => void }) {
+  const [raw, setRaw] = useState(labels.join(', '))
+  return <TextField label="Labels in my diagram" value={raw} rows={3} onChange={v => { setRaw(v); onChange(v.split(/[,;\n]/).map(s => s.trim()).filter(Boolean)) }} />
+}
 export function Line({ label, value, onChange, placeholder }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string }) {
   return (<label className="field">{label}<input value={value} placeholder={placeholder} onChange={e => onChange(e.target.value)} /></label>)
 }
@@ -143,7 +147,7 @@ export function PhysBook({ exp, rec, setRec, truthGiven, onClose }: { exp: PhysE
     <Sheet title={`Record: ${exp.title}`} onClose={onClose} tabs={[
       { id: 'principle', label: 'Principle', body: (<div><p style={{ fontSize: 13 }}><b>Aim:</b> {exp.aim}</p><TextField label="Principle of the experiment" value={rec.principle} onChange={v => set({ principle: v })} rows={4} /></div>) },
       { id: 'formula', label: 'Formula', body: (<TextField label="Formula, and the meaning of each term" symbols value={rec.formula} onChange={v => set({ formula: v })} rows={4} placeholder="Write the formula, then ‘where …’ and explain each term" />) },
-      { id: 'diagram', label: 'Diagram', body: (<div><p style={{ fontSize: 13 }}>Draw the figure/circuit/ray diagram in your notebook. Here, list the parts you labelled (comma separated). Look at the 3D set-up on the bench for reference.</p><TextField label="Labels in my diagram" value={rec.diagramLabels.join(', ')} onChange={v => set({ diagramLabels: v.split(/[,;\n]/).map(s => s.trim()).filter(Boolean) })} rows={3} /></div>) },
+      { id: 'diagram', label: 'Diagram', body: (<div><p style={{ fontSize: 13 }}>Draw the figure/circuit/ray diagram in your notebook. Here, list the parts you labelled (comma separated). Look at the 3D set-up on the bench for reference.</p><DiagramField labels={rec.diagramLabels} onChange={l => set({ diagramLabels: l })} /></div>) },
       { id: 'table', label: 'Table', body: (<div>
         {truthGiven.length > 0 && <p style={{ fontSize: 13, margin: '0 0 8px' }}>{truthGiven.map(g => `${g.label}: ${g.value}`).join(' · ')}</p>}
         <table className="rec"><thead><tr><th>#</th>{exp.columns.map((c, j) => (<th key={c.key}><input className="cell" value={rec.tableHeaders[j] ?? ''} placeholder="Column heading" aria-label={`Heading for column ${j + 1}`} onChange={e => set({ tableHeaders: exp.columns.map((_, q) => (q === j ? e.target.value : rec.tableHeaders[q] ?? '')) })} /></th>))}</tr></thead>

@@ -72,7 +72,7 @@ const FLAME: Record<string, string> = { 'apple green': '#9BE35B', 'crimson red':
 export function SaltLab({ onExit }: { onExit: () => void }) {
   const { attemptSeed } = useLab()
   const salt = useMemo(() => makeRng(attemptSeed).pick(SALTS), [attemptSeed])
-  const logRef = useRef(new EventLog())
+  const logRef = useRef(EventLog.restore(`vlab.log.C3.${attemptSeed}`))
   const [placed, setPlaced] = useState<string[]>([]); const [toast, setToast] = useState<string | null>(null)
   const [obs, setObs] = useState<{ text: string; cue: Cue }[]>([]); const [book, setBook] = useState(false); const [marks, setMarks] = useState(false)
   const [rec, setRec] = usePersisted<SaltRecord>(`vlab.rec.salt.${attemptSeed}`, EMPTY_SALT)

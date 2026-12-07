@@ -29,6 +29,7 @@ export interface PhysExperiment {
   answer(truth: Truth): number
   answerLabel: string
   answerUnit: string
+  calcTolerance?: number
   answerTolerance: number                 // relative
   readingTolerance: number                // relative
   graph?: GraphSpec

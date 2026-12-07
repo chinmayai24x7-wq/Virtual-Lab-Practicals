@@ -32,7 +32,7 @@ function readout(exp: PhysExperiment, key: string, label: string, v: Record<stri
 export function PhysicsLab({ exp, onExit }: { exp: PhysExperiment; onExit: () => void }) {
   const { attemptSeed } = useLab()
   const truth = useMemo(() => exp.simulate(attemptSeed), [exp, attemptSeed])
-  const logRef = useRef(new EventLog())
+  const logRef = useRef(EventLog.restore(`vlab.log.${exp.id}.${attemptSeed}`))
   const [placed, setPlaced] = useState<string[]>([]); const [idx, setIdx] = useState(0); const [toast, setToast] = useState<string | null>(null)
   const [panel, setPanel] = useState(false); const [book, setBook] = useState(false); const [marks, setMarks] = useState(false); const [S, setS] = useState(500)
   const [rec, setRec] = usePersisted<PhysRecord>(`vlab.rec.${exp.id}.${attemptSeed}`, emptyPhys(exp))

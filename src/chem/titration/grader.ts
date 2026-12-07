@@ -31,7 +31,7 @@ export function gradeTitration(rec: TitrationRecord, truth: TitrationTruth, log:
   rows.push(row('formula', 'Formula', 1, fOk ? 1 : 0, fOk ? 'a1M1V1 = a2M2V2 written' : 'Write a1M1V1 = a2M2V2 or M1 = a2M2V2 / a1V1'))
   // substitution (1)
   const { a1, a2 } = STD[truth.kind]
-  const nums = (rec.substitution.match(/\d+(\.\d+)?/g) ?? []).map(Number)
+  const nums = (rec.substitution.replace(/(\d),(\d)/g, '$1.$2').match(/\d+(\.\d+)?/g) ?? []).map(Number)
   const subOk = conc !== null && nums.includes(a1) && nums.includes(a2) && nums.includes(10) && nums.includes(0.1) && nums.some(n => Math.abs(n - conc) < 1e-6)
   rows.push(row('substitution', 'Substitution', 1, subOk ? 1 : 0, subOk ? 'All values substituted' : `Substitute a1=${a1}, a2=${a2}, V2=10, M2=0.1 and your titre`))
   // answer (1)

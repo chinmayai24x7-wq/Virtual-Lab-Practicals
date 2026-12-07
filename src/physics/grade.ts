@@ -14,9 +14,9 @@ export function gradePhysics(exp: PhysExperiment, rec: PhysRecord, truth: Truth,
   const pr = hit >= need ? 2 : hit >= 1 ? 1 : 0
   // 2 formula + terms (2)
   const f = norm(rec.formula); const fOk = exp.formulaTokens.every(t => f.includes(norm(t)))
-  const termsOk = /where|here|=|is the|denotes|represents/i.test(rec.formula) && rec.formula.length > exp.formulas[0].expr.length + 8
+  const termsOk = /where|here|is the|are the|denotes|represents|stands for/i.test(rec.formula) && rec.formula.length > exp.formulas[0].expr.length + 8
   // 3 diagram (2)
-  const labelled = new Set(rec.diagramLabels.map(norm).filter(l => exp.diagramParts.some(d => norm(d) === l || l.includes(norm(d)) || norm(d).includes(l) && l.length > 1))).size
+  const labelled = new Set(rec.diagramLabels.map(norm).filter(l => exp.diagramParts.some(d => { const nd = norm(d); return nd === l || (nd.length > 2 && (l.includes(nd) || (l.length > 2 && nd.includes(l)))) }))).size
   // 4 table (2)
   const hdr = rec.tableHeaders.map(norm); const cols = exp.columns.map(c => norm(c.label))
   const hdrHit = cols.filter(c => hdr.some(h => h.includes(c.slice(0, Math.max(3, Math.min(c.length, 6)))) || c.includes(h) && h.length > 2)).length
@@ -25,7 +25,8 @@ export function gradePhysics(exp: PhysExperiment, rec: PhysRecord, truth: Truth,
   const placed = exp.required.filter(id => log.has('item.placed', e => e.data?.id === id)).length
   const setup = Math.round((placed / exp.required.length) * 3)
   // 6 readings (4)
-  const parsed = rec.rows.map(r => { const o: Record<string, number> = {}; let ok = true; for (const c of exp.columns) { const v = parseNumber(r[c.key] ?? ''); if (v === null) ok = false; else o[c.key] = v } return ok ? o : null }).filter((x): x is Record<string, number> => x !== null)
+  const seen = new Set<string>()
+  const parsed = rec.rows.map(r => { const o: Record<string, number> = {}; let ok = true; for (const c of exp.columns) { const v = parseNumber(r[c.key] ?? ''); if (v === null) ok = false; else o[c.key] = v } return ok ? o : null }).filter((x): x is Record<string, number> => { if (x === null) return false; if (new Set(exp.setting.values).size < exp.setting.values.length) return true; const k = JSON.stringify(x); if (seen.has(k)) return false; seen.add(k); return true })
   let good = 0
   for (const r of parsed) {
     const set = exp.columns.find(c => !c.measured); const ideal = exp.measure(truth, set ? r[set.key] : 0, null)
@@ -38,7 +39,7 @@ export function gradePhysics(exp: PhysExperiment, rec: PhysRecord, truth: Truth,
   const refVal = parsed.length >= 2 ? exp.reference(parsed, truth) : null
   const sv = parseNumber(rec.resultValue)
   const calcHas = rec.calculation.trim().length > 6 && /\d/.test(rec.calculation)
-  const calcAgree = refVal !== null && sv !== null && Math.abs(sv - refVal) <= Math.abs(refVal) * 0.03 + 1e-12
+  const calcAgree = refVal !== null && sv !== null && Math.abs(sv - refVal) <= Math.abs(refVal) * (exp.calcTolerance ?? 0.03) + 1e-12
   const calc = (calcHas ? 1 : 0) + (calcAgree ? 2 : 0)
   // 8 result (2)
   const ans = exp.answer(truth); const accOk = sv !== null && Math.abs(sv - ans) <= Math.abs(ans) * exp.answerTolerance

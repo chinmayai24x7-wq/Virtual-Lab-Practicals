@@ -72,3 +72,10 @@ table.rec{border-collapse:collapse;width:100%;font-size:13px}.rec th,.rec td{bor
   .readout{width:min(300px,calc(100% - 16px))}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+@media (max-width:720px){
+  .panel[style]{left:8px!important;right:8px!important;width:auto!important;max-width:none!important}
+  .panel.readout[style]{top:150px!important;max-height:45%!important}
+  .panel.actions[style]{top:8px!important}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

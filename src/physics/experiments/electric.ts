@@ -23,7 +23,7 @@ export const P3: PhysExperiment = {
   simulate: seed => { const r = makeRng(seed); return { E: 2, Rg: round(r.range(80, 120), 0), k: round(r.range(1.8, 2.2), 2) * 1e-5 } },
   measure: (t, R, rng) => ({ th: read(t.E / ((R + t.Rg) * t.k), 0.15, 1, rng), S: read((R * t.Rg) / (R + t.Rg), 1, 0, rng) }),
   reference: rows => mean(rows.map(r => { const Rg = (r.R * r.S) / (r.R - r.S); return 2 / ((r.R + Rg) * r.th) })),
-  answer: t => t.k, answerLabel: 'Figure of merit k', answerUnit: 'A/div', answerTolerance: 0.08, readingTolerance: 0.05,
+  answer: t => t.k, answerLabel: 'Figure of merit k', answerUnit: 'A/div', answerTolerance: 0.08, readingTolerance: 0.1,
   given: t => [{ label: 'EMF of the cell E', value: `${t.E} V` }],
 }
 
@@ -47,7 +47,7 @@ export const P10: PhysExperiment = {
   measure: (t, R, rng) => ({ th: read(t.V / ((R + t.Rg) * t.k), 0.15, 1, rng) }),
   reference: (_rows, t) => t.V / (t.N * t.k) - t.Rg,
   answer: t => t.V / (t.N * t.k) - t.Rg, answerLabel: 'Series resistance R (theoretical)', answerUnit: 'Ω', answerTolerance: 0.03, readingTolerance: 0.05,
-  given: t => [{ label: 'Galvanometer resistance Rg', value: `${t.Rg} Ω` }, { label: 'Figure of merit k', value: `${(t.k * 1e6).toFixed(0)} × 10⁻⁶ A/div` }, { label: 'Divisions on either side of zero N', value: '30' }, { label: 'Range of voltmeter V', value: '3 V' }],
+  given: t => [{ label: 'Galvanometer resistance Rg', value: `${t.Rg} Ω` }, { label: 'Figure of merit k', value: `${(t.k * 1e6).toFixed(1)} × 10⁻⁶ A/div` }, { label: 'Divisions on either side of zero N', value: '30' }, { label: 'Range of voltmeter V', value: '3 V' }],
 }
 
 export const P4: PhysExperiment = {
@@ -98,6 +98,6 @@ export const P6: PhysExperiment = {
     const p = s[s.length - 2], q = s[s.length - 1]   // steep part: line through the last two points, extended to I = 0
     return q.V - (q.I * (q.V - p.V)) / (q.I - p.I)
   },
-  answer: () => 0.7 - NVT, answerLabel: 'Cut-in voltage OP (steep part of the curve extended to the V-axis)', answerUnit: 'V', answerTolerance: 0.1, readingTolerance: 0.06,
+  calcTolerance: 0.09, answer: () => 0.7 - NVT, answerLabel: 'Cut-in voltage OP (steep part of the curve extended to the V-axis)', answerUnit: 'V', answerTolerance: 0.1, readingTolerance: 0.06,
   graph: { x: 'V', y: 'I', title: 'I versus V (forward bias)', xLabel: 'Forward voltage V (V)', yLabel: 'Forward current I (mA)', kind: 'curve' },
 }

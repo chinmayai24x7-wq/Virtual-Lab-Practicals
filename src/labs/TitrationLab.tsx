@@ -56,7 +56,7 @@ function FlaskLive({ pos, state, truth, flash, hot }: { pos: V3; state: St; trut
 export function TitrationLab({ kind, onExit }: { kind: TitrationKind; onExit: () => void }) {
   const { attemptSeed } = useLab()
   const truth = useMemo(() => makeTitration(kind, attemptSeed), [kind, attemptSeed])
-  const logRef = useRef(new EventLog()); const flash = useRef(0)
+  const logRef = useRef(EventLog.restore(`vlab.log.${kind}.${attemptSeed}`)); const flash = useRef(0)
   const [st, setSt] = useState<St>({ placed: [], rinsedB: false, filled: false, funnelOn: false, airGap: true, r0: 0, r: 0, pipRinsed: false, fas: false, acid: false, temp: 26, trial: 0, reading: false, tapOpen: false })
   const [toast, setToast] = useState<string | null>(null); const [book, setBook] = useState(false); const [marks, setMarks] = useState(false)
   const [rec, setRec] = usePersisted<TitrationRecord>(`vlab.rec.${kind}.${attemptSeed}`, EMPTY_TITRATION)
@@ -86,7 +86,7 @@ export function TitrationLab({ kind, onExit }: { kind: TitrationKind; onExit: ()
       reach('left', pt('kmno4', 0.25), { grip: true }); reach('right', pt('burette-stand', 0.85), { grip: true }); log('burette.fill'); upd({ filled: true, funnelOn: true, r0, r: r0, airGap: true }); say('Burette filled above the zero mark')
     },
     removeFunnel: () => { if (!st.funnelOn) return; reach('right', pt('burette-stand', 0.85), { grip: true }); upd({ funnelOn: false }); log('funnel.removed'); say('Funnel removed') },
-    airGap: () => { if (!st.filled) return say('Fill the burette first'); if (st.funnelOn) return say('Remove the funnel first'); reach('right', pt('burette-stand', 0.2)); log('burette.airgap.removed'); upd({ airGap: false, r: st.r + 0.1 }); say('Air gap removed from the nozzle') },
+    airGap: () => { if (!st.filled) return say('Fill the burette first'); if (st.funnelOn) return say('Remove the funnel first'); reach('right', pt('burette-stand', 0.2)); log('burette.airgap.removed'); upd({ airGap: false, r0: st.r0 + 0.1, r: st.r + 0.1 }); say('Air gap removed from the nozzle') },
     rinsePipette: () => { if (!need('pipette', 'std')) return; reach('right', pt('pipette', 0.2), { grip: true }); reach('left', pt('std', 0.2), { grip: true }); log('pipette.rinse'); upd({ pipRinsed: true }); say('Pipette rinsed with the standard solution') },
     pipette: () => { if (!need('pipette', 'std', 'flask')) return; if (st.fas) return say('The flask already has the standard solution'); if (!st.pipRinsed) say('Tip: rinse the pipette with the standard solution first'); reach('right', pt('flask', 0.3), { grip: true }); reach('left', pt('std', 0.2), { grip: true }); log('pipette.transfer', { ml: 10 }); upd({ fas: true }); say('10 mL of 0.1 M standard solution pipetted into the flask') },
     acid: () => { if (!need('h2so4', 'flask')) return; if (!st.fas) return say('Pipette the standard solution into the flask first'); if (st.acid) return say('Acid is already added'); reach('left', pt('flask', 0.3), { grip: true }); log('flask.acid.added'); upd({ acid: true }); say('Half a test tube of 1 M H₂SO₄ added') },
@@ -101,10 +101,10 @@ export function TitrationLab({ kind, onExit }: { kind: TitrationKind; onExit: ()
     setSt(s => ({ ...s, r: Math.min(50, s.r + ml) })); flash.current = Math.min(1.1, flash.current + Math.min(1, ml * 6)); log('titrate.add', { ml, cold: kind === 'OXALIC' && st.temp < 50 })
     reach('right', pt('burette-stand', 0.12), { grip: true, holdMs: 700 }); reach('left', pt('flask', 0.2), { holdMs: 700 })
   }
-  const flowStart = () => { if (flowRef.current) return; drop(ML_PER_TICK); flowRef.current = setInterval(() => setSt(s => { if (s.r >= 50) return s; flash.current = Math.min(1.1, flash.current + 0.5); logRef.current.push('titrate.add', { ml: ML_PER_TICK, cold: kind === 'OXALIC' && s.temp < 50 }); return { ...s, r: Math.min(50, s.r + ML_PER_TICK) } }), 90) }
+  const flowStart = () => { if (flowRef.current) return; if (!(st.placed.includes('burette-stand') && st.filled && !st.funnelOn && !st.airGap && st.fas && st.acid)) { drop(ML_PER_TICK); return } drop(ML_PER_TICK); flowRef.current = setInterval(() => setSt(s => { if (s.r >= 50) return s; flash.current = Math.min(1.1, flash.current + 0.5); logRef.current.push('titrate.add', { ml: ML_PER_TICK, cold: kind === 'OXALIC' && s.temp < 50 }); return { ...s, r: Math.min(50, s.r + ML_PER_TICK) } }), 90) }
   const flowStop = () => { if (flowRef.current) { clearInterval(flowRef.current); flowRef.current = null } }
   const heatStart = () => { if (!need('bunsen', 'thermometer', 'flask')) return; if (!st.fas || !st.acid) return say('Pipette the solution and add H₂SO₄ before heating'); if (heatRef.current) return; reach('right', pt('flask', 0.2), { grip: true, holdMs: 800 }); heatRef.current = setInterval(() => setSt(s => ({ ...s, temp: Math.min(95, s.temp + 1.6) })), 200) }
-  const heatStop = () => { if (heatRef.current) { clearInterval(heatRef.current); heatRef.current = null; setSt(s => { log('flask.heated', { tempC: Math.round(s.temp) }); return s }) } }
+  const heatStop = () => { if (heatRef.current) { clearInterval(heatRef.current); heatRef.current = null; log('flask.heated', { tempC: Math.round(st.temp) }) } }
 
   const sheet = useMemo(() => gradeTitration(rec, truth, logRef.current), [rec, truth, marks])
   const hint = !st.placed.length ? 'Choose the burette, funnel, pipette, flask and tile, and the solutions, from the two drawers.' : !st.rinsedB ? 'Rinse the burette with KMnO₄, then fill it above the zero mark.' : !st.filled ? 'Fill the burette through the funnel.' : st.funnelOn ? 'Remove the funnel, then run solution through the nozzle to remove the air gap.' : st.airGap ? 'Remove the air gap from the burette nozzle.' : !st.pipRinsed ? 'Rinse the pipette with the standard solution.' : !st.fas ? 'Pipette exactly 10 mL of the standard solution into the flask.' : !st.acid ? 'Add half a test tube of 1 M H₂SO₄.' : kind === 'OXALIC' && st.temp < 50 ? 'Heat the flask to 50–60 °C, then titrate while hot.' : 'Titrate until one drop gives a light permanent pink. Read the burette before and after.'
