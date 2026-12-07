@@ -1,0 +1,846 @@
+           PHYSICS
+       LABORATORY
+
+                 OBSERVATION NOTEBOOK
+
+                Reconstructed · Reordered · Searchable
+A readable transcription of the supplied 48-page handwritten scan
+
+14 experiment entries         Original page references                  Text-first layout
+Grouped by notebook headings  Retained for traceability                 Tables, formulas and diagram notes
+
+Source: Scan 2026-12-07 19-22.pdf · 48 scanned pages · 7 December 2026
+READING GUIDE
+
+Transcription conventions
+
+ · The experiments are grouped by the experiment numbers written in the notebook, with original scan-page
+    references retained.
+
+ · Obvious page-order mistakes have been corrected. Handwriting has been lightly normalized for legibility; recorded
+    values, formulae, labels and results are transcribed as written.
+
+ · [blank in source] indicates an empty line, table cell or unfinished result. [unclear in scan] indicates handwriting
+    that cannot be read confidently.
+
+ · Diagram descriptions summarize the visible drawing and labels; they are not replacement circuit schematics or
+    redrawn ray diagrams.
+
+Reconstructed contents and page order
+
+Experiment 1 -- Resistivity of a wire | Scan pages 4  5  6  7
+Experiment 2 -- Convex-lens focal length | Scan pages 12  13  14
+Experiment 3 -- Galvanometer figure of merit | Scan pages 8  9  10  11
+Experiment 4 -- AC frequency using a sonometer | Scan pages 15  16  17
+Experiment 5 -- Concave-mirror focal length | Scan pages 21  22  23  25
+Experiment 6A -- Diode entry with mixed forward/reverse-bias content | Scan pages 18  19  20
+Experiment 6B -- Glass refractive index by shift method | Scan pages 28  29  30  31
+Experiment 6C -- Second forward-bias diode copy | Scan pages 36  35  37
+Experiment 7 -- Resistance per unit length | Scan pages 1  3  2
+Experiment 8(a) -- Water refractive index using a concave mirror | Scan pages 24  27  26
+Experiment 8 -- Galvanometer-to-voltmeter conversion | Scan pages 32  33  34
+Experiment 10 -- Angle of minimum deviation | Scan pages 38  40  39
+Experiment 11 -- Convex-mirror focal length using a convex lens | Scan pages 41  42  43  44
+Experiment 12(b) -- Water refractive index (mirror/lens wording inconsistent) | Scan pages 45  46  47  48
+
+Numbering note: Two different experiments are labelled "Experiment 6"; the diode experiment appears twice. No
+page is headed "Experiment 9". The two Experiment 8 entries are retained separately because one is labelled
+"8(a)".
+
+PHYSICS LABORATORY · TRANSCRIBED OBSERVATION NOTEBOOK                                                                   2
+Experiment 1 -- Resistivity of the Material of a Wire
+
+Original scan pages: 4-7.
+
+Aim
+
+To determine the resistivity of the material of a given wire (of known radius and length) by finding its resistance
+using Ohm's law.
+
+Apparatus and materials required
+
+Resistance wire, voltmeter, ammeter, battery, plug key and rheostat.
+
+Principle
+
+Current through a conductor is directly proportional to the potential difference between its ends when temperature
+and other physical conditions remain constant.
+
+                                                              V  I, V = IR
+
+Here, R is the resistance of the conductor.
+
+Formulae
+
+ 1. Resistance:
+
+                                             R = fraction:{V}{I}
+
+Where R is resistance in ohms, V is potential difference in volts, and I is current in amperes.
+ 2. Resistivity:
+                                                       = fraction:{ r^2 R}{l}
+
+Where r is the radius of the cylindrical wire in metres and l is the length of the wire in metres.
+
+Circuit diagram
+
+The circuit shows a battery, key, rheostat, ammeter and experimental resistance wire in series. The voltmeter is
+connected in parallel across the experimental wire.
+
+Labels: R -- experimental wire; Rh -- rheostat; Ba -- battery; A -- ammeter; V -- voltmeter; K -- key.
+
+Observations
+
+ · Radius of the cylindrical wire: r = 0.15 × 10^-3 m.
+ · Length of the wire: l = 1 m.
+
+Trial  Current I (A)                                    Potential difference V (V)               Resistance R = V/I (ohm)
+  1          0.1                                                       0.1                                      1.0
+  2          0.2                                                       0.1                                      0.5
+  3          0.3                                                       0.2                                     0.66
+  4          0.4                                                       0.2                                      0.5
+
+PHYSICS LABORATORY · TRANSCRIBED OBSERVATION NOTEBOOK                                                                      3
+Calculations
+
+Resistance values recorded:
+ · R1 = 0.1/0.1 = 1 ohm
+ · R2 = 0.1/0.2 = 0.5 ohm
+ · R3 = 0.2/0.3 = 0.66 ohm
+ · R4 = 0.2/0.4 = 0.5 ohm
+
+Mean resistance recorded: R = 0.65 ohm.
+
+                                                       = fraction:{ r^2 R}{l}
+
+The notebook's final calculation is recorded as 0.045 × 10^-6 ohm m.
+
+Result
+
+Resistivity of the material of the given wire: 0.045 × 10^-6 ohm m.
+
+PHYSICS LABORATORY · TRANSCRIBED OBSERVATION NOTEBOOK                          4
+Experiment 2 -- Focal Length of a Convex Lens
+
+Original scan pages: 12-14. The experiment number on page 12 appears overwritten; the title is clear.
+
+Aim
+
+To determine the focal length of a convex lens by drawing a u-v graph.
+
+Principle
+
+When parallel rays of light are incident on a convex lens, after refraction they meet at a point on the principal axis
+called the principal focus. The distance between the optical centre and the principal focus of a convex lens is called
+its focal length.
+
+Formula
+
+                                                     f = fraction:{OA + OB}{4}
+
+The notebook states that OA = OB = 2f.
+
+Ray diagram and labels
+
+The diagram shows an object pin, a convex lens and an image pin aligned along the principal axis. Labels include L
+-- convex lens; P1 -- object pin; P2 -- image pin; O -- optical centre; I -- image; F -- focus; u -- object distance;
+and v -- image distance. A small u-v sketch is also present above the ray diagram.
+
+Observations
+
+Trial                                   Object distance u (m)  Image distance v (m)
+  1                                                 0.16                  0.30
+  2                                                 0.18                  0.26
+  3                                                 0.20                  0.23
+  4                                                 0.22                  0.21
+  5                                                 0.24                  0.18
+  6                                                 0.26                  0.16
+
+Calculations
+
+The notebook records:
+ · OA = 0.21 m
+ · OB = 0.21 m
+                           f = fraction:{OA + OB}{4} = fraction:{0.21 + 0.21}{4} = 0.105 m
+
+Result: Focal length of the convex lens: 0.105 m.
+
+PHYSICS LABORATORY · TRANSCRIBED OBSERVATION NOTEBOOK                                                                   5
+Experiment 3 -- Figure of Merit of a Galvanometer
+
+Original scan pages: 8-11. Original page 10 was scanned sideways; its blank figure-of-merit line has been read in the corrected
+orientation.
+
+Aim
+
+To determine the resistance of a galvanometer by the half-deflection method and to find its figure of merit.
+
+Principle
+
+Deflection in a galvanometer is directly proportional to the current through it.
+
+                                                               I  , I = k
+
+Here, k is called the figure of merit of the galvanometer.
+
+Formula
+
+Figure of merit in ampere per division:
+
+                                                   k = fraction:{E}{(R + R_g)}
+
+Where E is the EMF of the cell, R is the resistance in the circuit, Rg is the resistance of the galvanometer, and
+theta is the galvanometer deflection.
+
+Circuit diagram and labels
+
+The circuit shows a battery and resistance box R in one branch, a galvanometer G in the middle branch, and a
+second resistance box S in the lower branch, with keys K1 and K2. Labels: R and S -- resistance boxes; E -- EMF
+of battery; G -- galvanometer; K1 and K2 -- keys.
+
+Observations
+
+EMF of the battery: E = [blank in source] V.
+
+Trial  Resistance R (ohm)  Deflection theta            Rg = S at half deflection  k (A/division)
+  1             [blank]       (divisions)                           (ohm)             [blank]
+  2             [blank]          [blank]                           [blank]            [blank]
+  3             [blank]          [blank]                           [blank]            [blank]
+  4             [blank]          [blank]                           [blank]            [blank]
+                                 [blank]                           [blank]
+
+The sideways page contains the unfinished line: k = ______ A div^-1.
+
+Calculations/result: All trial entries and mean values are blank. Formula: k = E / ((R + Rg) theta). Rg and
+its result are blank; the final figure-of-merit sentence is cut off.
+
+PHYSICS LABORATORY · TRANSCRIBED OBSERVATION NOTEBOOK                                                                            6
+Experiment 4 -- Frequency of AC Using a Sonometer
+
+Original scan pages: 15-17.
+
+Aim
+
+To determine the frequency of alternating current using a sonometer and an electromagnet.
+
+Principle
+
+At resonance, the frequency of vibration of the sonometer wire is:
+ 1. Directly proportional to the square root of tension T.
+ 2. Inversely proportional to the resonating length l.
+ 3. Inversely proportional to the square root of mass per unit length of the wire (mu).
+
+Graph
+
+The graph is l^2 (m^2) on the vertical axis against tension T (N) on the horizontal axis. The slope construction is
+marked using points A, B and C.
+
+                         \text{Slope} = fraction:{AB × \text{Y-scale}}{BC × \text{X-scale}}
+
+Observations
+
+ · Mass per unit length of the wire: mu = 0.9 × 10^-3 kg m^-1.
+ · Acceleration due to gravity: g = 9.8 m s^-2.
+
+Trial  Load M (kg)  Tension T = Mg (N)                          Resonating length l (as  l^2 (m^2, as written)
+                                                                       labelled, cm)
+  1          0.5               4.9                                           0.40                  0.160
+  2          1.0               9.8                                           0.54                  0.291
+  3          1.5              14.7                                           0.66                  0.435
+  4          2.0              19.6                                           0.77                  0.592
+  5          2.5              24.5                                           0.86                  0.739
+  6          3.0              29.4                                           0.92                  0.846
+
+Formula
+
+Frequency of alternating current in hertz:
+
+                                           f = fraction:{1}{4\sqrt{µ × \text{slope}}}
+
+Here, mu is the mass per unit length of the wire/string.
+
+Apparatus diagram and labels
+
+The drawing shows a sonometer box with a wire stretched over two wedges, passing over a pulley to a hanging
+load. An electromagnet is placed above the wire and connected to AC. Labels: E -- electromagnet; A and B --
+wedges; P -- pulley; L -- load; l -- resonating length.
+No final numerical frequency is recorded in the scanned pages.
+
+PHYSICS LABORATORY · TRANSCRIBED OBSERVATION NOTEBOOK                                                                7
+Experiment 5 -- Focal Length of a Concave Mirror
+
+Original scan pages: 21, 22, 23 and 25. Original scan page 25 is the result page and was moved here from after the next
+experiment's title page.
+
+Aim
+
+To determine the focal length of a concave mirror by finding image distance for different object distances.
+
+Principle
+
+When parallel rays of light are incident on a concave mirror, after reflection they meet at a point on the principal axis
+called the principal focus. The distance between the pole and the principal focus of a concave mirror is called its
+focal length.
+
+Formula
+
+                                                        f = fraction:{uv}{u+v}
+
+Where u is object distance and v is image distance.
+
+Ray diagram and labels
+
+The ray diagram shows a concave mirror and object/image pins on the principal axis. Labels: M -- concave mirror;
+P1 -- object pin; P2 -- image pin; P -- pole; I -- image; F -- focus; u -- object distance; v -- image distance.
+
+Observations
+
+Trial         Object distance u (m)                    Image distance v (m)  Focal length f (m)
+  1                       0.16                                    0.36               0.110
+  2                       0.17                                    0.34               0.113
+  3                       0.18                                    0.31               0.113
+  4                       0.19                                    0.28               0.114
+
+Calculations and result
+
+The four focal-length calculations are recorded as: f1 = (0.16 × 0.36) / (0.16 + 0.36) = 0.110 m; f2
+= (0.17 × 0.34) / (0.17 + 0.34) = 0.113 m; f3 = (0.18 × 0.31) / (0.18 + 0.31) = 0.113
+m; f4 = (0.19 × 0.28) / (0.19 + 0.28) = 0.114 m.
+
+Mean value recorded: fs = (0.110 + 0.113 + 0.113 + 0.114) / 4 = 0.1125 m. Result: Focal length of
+the concave mirror: 0.1125 m.
+
+PHYSICS LABORATORY · TRANSCRIBED OBSERVATION NOTEBOOK                                                                      8
+Experiment 6 (Diode Entry A) -- Forward-Bias
+Characteristic of a Semiconductor Diode
+
+Original scan pages: 18-20.
+
+Aim
+
+To draw the I-V characteristic curve for a p-n junction diode in forward bias and hence find the cut-in voltage.
+
+Principle
+
+When the p-side of the diode is connected to the positive terminal of the battery and the n-side is connected to the
+negative terminal, the diode is said to be forward biased. Cut-in voltage is the characteristic forward voltage of the
+diode after which current increases sharply during forward bias.
+The next page continues with the words: "After breakdown voltage current increases sharply."
+
+Circuit diagram and labels
+
+The circuit contains a battery, key, rheostat, microammeter, diode and voltmeter.
+ · Rh -- rheostat
+ · Ba -- battery
+ · microammeter -- microammeter
+ · D -- diode
+ · V -- voltmeter
+ · K -- key
+
+Graph and recorded observations
+
+The drawn graph is labelled with voltage in volts and current in microamperes. Its axis arrows and curve appear to
+represent reverse-bias behaviour.
+The observations table is empty.
+
+Calculations and result as written
+
+From the graph:
+ · Breakdown voltage, OP = [blank in source] V.
+ · Reverse saturation current, OB = [blank in source] microampere.
+
+Result:
+ · Breakdown voltage of the given diode: [blank in source] V.
+ · Reverse saturation current for the given diode: [blank in source] microampere.
+
+Source inconsistency: The heading, aim and principle describe forward bias and cut-in voltage, but the graph and
+result fields refer to breakdown voltage and reverse saturation current. Both sets of wording are preserved here as
+recorded; they have not been reconciled.
+
+PHYSICS LABORATORY · TRANSCRIBED OBSERVATION NOTEBOOK                                                                   9
+Experiment 6 (Glass) -- Refractive Index of Glass by Shift
+Method
+
+Original scan pages: 28-31.
+
+Aim
+
+To determine the refractive index of glass using the shift method.
+
+Apparatus
+
+Travelling microscope, glass slab, reading lens, chalk powder, and paper with an ink mark.
+
+Principle
+
+An object kept inside a denser medium appears to be shifted up when viewed normally from a rarer medium. The
+amount of shift is called normal shift. Normal shift depends on the refractive index of the medium and its thickness.
+Refractive index of glass with respect to air is the ratio of real thickness of the slab to its apparent thickness.
+
+Formula
+
+                    n_{glass} = fraction:{\text{real thickness}}{\text{apparent thickness}} =
+                                                  fraction:{R_3-R_1}{R_3-R_2}
+
+The notebook defines:
+ · R1 -- microscope reading corresponding to the ink mark without the glass slab.
+ · R2 -- microscope reading corresponding to the shifted image of the ink mark with the glass slab.
+ · R3 -- microscope reading corresponding to the surface of the glass slab.
+
+Diagram labels
+
+ · abcd -- glass slab
+ · RD -- real depth
+ · O -- ink spot
+ · M -- travelling microscope
+ · AD -- apparent depth
+ · I -- shifted image of the ink spot
+The diagram shows a microscope focused successively on the ink mark, its apparent image through the slab, and
+the upper surface of the slab.
+
+Observations
+
+ · Value of one main-scale division: S = 1/20 cm.
+ · Number of divisions on the vernier scale: N = 50 divisions.
+ · Least count of the travelling microscope:
+
+                                 LC = fraction:{S}{N} = fraction:{1}{20×50} = 0.001 cm
+
+               Reading            Main-scale reading (cm)  Vernier division  Calculated reading (cm)
+Ink mark without glass slab (R1)               4.000                 1                    4.001
+
+PHYSICS LABORATORY · TRANSCRIBED OBSERVATION NOTEBOOK                                                                  10
+               Reading           Main-scale reading (cm)  Vernier division       Calculated reading (cm)
+Shifted image of ink mark (R2)                4.550                 5                         4.555
+Chalk powder / top surface (R3)               5.800                 2                         5.802
+
+The observation page records the refractive index as 1.44.
+
+Calculations
+
+                                                 R_1 = 4 + (1×0.001) = 4.001 cm
+
+                                 R_2 = 4.55 + (5×0.001) = 4.555 cm
+
+                                 R_3 = 5.8 + (2×0.001) = 5.802 cm
+
+               n_{glass} = fraction:{5.802-4.001}{5.802-4.555} = fraction:{1.801}{1.247} = 1.44
+
+The second-trial calculation lines are blank. The mean value recorded is n_glass = 1.44.
+
+Result
+
+Refractive index of glass with respect to air: 1.44.
+
+PHYSICS LABORATORY · TRANSCRIBED OBSERVATION NOTEBOOK                                                     11
+Experiment 6 (Diode Entry B) -- Forward-Bias
+Characteristic of a Semiconductor Diode
+
+Original scan pages: 36, 35 and 37. Page 35 is the circuit/graph page and belongs between the written introduction (page 36) and
+observations (page 37).
+
+Aim
+
+To draw the I-V characteristic curve for a p-n junction diode in forward bias and hence find cut-in voltage.
+
+Principle
+
+When the p-side of the diode is connected to the positive terminal of the battery and the n-side is connected to the
+negative terminal of the battery, the diode is said to be forward biased. Cut-in voltage is the characteristic forward
+voltage of the diode after which current increases sharply during forward bias.
+
+Circuit diagram and labels
+
+The circuit shows a battery, key, rheostat, milliammeter, semiconductor diode and voltmeter. The p-side is
+connected towards the positive terminal and the n-side towards the negative terminal.
+
+ · Rh -- rheostat
+ · Ba -- battery
+ · mA -- milliammeter
+ · D -- semiconductor diode
+ · V -- voltmeter
+ · K -- key
+
+Graph
+
+The graph has forward current in milliamperes on the vertical axis and forward voltage in volts on the horizontal
+axis. It shows a rising I-V curve with a marked voltage position P.
+
+Observations and result
+
+The observation area includes a blank two-column table for V (volt) and I (mA).
+From the graph:
+
+ · Cut-in voltage, OP = [blank in source] V.
+Result:
+
+ · Cut-in voltage of the given diode: [blank in source] V.
+
+PHYSICS LABORATORY · TRANSCRIBED OBSERVATION NOTEBOOK                                                                             12
+Experiment 7 -- Resistance per Unit Length of a Wire
+
+Original scan pages: 1, 3 and 2. Original pages 2 and 3 were swapped; the circuit/graph page (3) belongs before the observation
+and calculation page (2).
+
+Aim
+
+To determine the resistance per unit length of a given wire by plotting a graph of current versus potential difference.
+
+Apparatus and materials required
+
+Resistance wire, voltmeter, ammeter, battery, plug key and rheostat.
+
+Principle
+
+Current through the conductor is directly proportional to the potential difference between its ends when temperature
+and other physical conditions remain constant.
+
+Formulae
+
+ 1. The notebook states:
+
+                                                         R = fraction:{1}{m}
+
+where m is the slope of the I versus V graph.
+ 2. Resistance per unit length:
+
+                                    \text{Resistance per unit length} = fraction:{R}{l}
+
+Circuit diagram and graph
+
+The circuit shows the experimental wire, rheostat, battery, key and ammeter in series, with a voltmeter across the
+wire.
+
+Labels: R -- experimental wire; Rh -- rheostat; Ba -- battery; A -- ammeter; V -- voltmeter; K -- key.
+
+The graph has current I (ampere) on the vertical axis and voltage V (volt) on the horizontal axis. A straight line is
+shown with a slope triangle marked A, B and C.
+
+Observations
+
+Trial                     Current I (A)                Voltage V (V)
+  1                             0.1                          0.08
+  2                             0.2                          0.18
+  3                             0.3                          0.27
+  4                             0.4                          0.34
+  5                             0.5                          0.41
+  6                             0.6                          0.49
+
+Length of wire: l = 1 m.
+
+Calculations
+
+ · AB = 3.1 cm
+
+PHYSICS LABORATORY · TRANSCRIBED OBSERVATION NOTEBOOK                                                                            13
+ · BC = 4 cm
+ · Y-scale and X-scale are each written as 0.05.
+
+            m = fraction:{AB×\text{Y-scale}}{BC×\text{X-scale}} = fraction:{0.155}{0.2} = 0.775
+
+Resistance of the wire is recorded as R = 1/m = 1.2 ohm.
+                               fraction:{R}{l} = fraction:{1.2}{1} = 1.2 \text{ohm m}^{-1}
+
+Result
+
+Resistance per unit length of the given wire: 1.2 ohm m^-1.
+
+PHYSICS LABORATORY · TRANSCRIBED OBSERVATION NOTEBOOK                                            14
+Experiment 8(a) -- Refractive Index of Water Using a
+Concave Mirror
+
+Original scan pages: 24, 27 and 26. The formula/diagram page (27) has been placed before the observation/calculation page (26).
+
+Aim
+
+To determine the refractive index of water using a concave mirror.
+
+Apparatus
+
+Concave mirror, water, pin and metre scale.
+
+Principle
+
+When water is poured on a concave mirror of radius R, a plane convex water lens is formed. The concave mirror
+and water lens together behave as a new concave mirror of radius R'. By finding R and R', the refractive index of
+water can be calculated.
+
+Formula
+
+                                                   n_{water} = fraction:{R}{R'}
+
+Where:
+ · R -- radius of curvature of the concave mirror.
+ · R' -- radius of curvature of the concave mirror with water.
+
+Diagrams
+
+Two ray diagrams are present: one for the concave mirror without water and one for the concave mirror with water.
+The diagrams label the mirror, object/image positions, principal axis and radii R and R'.
+
+Observations, calculations and result
+
+ · Radius of curvature of concave mirror: R = [blank in source] cm.
+ · Radius of curvature of concave mirror with water: R' = [blank in source] cm.
+ · Refractive index of water with respect to air: n_water = R/R' = [blank in source].
+Result: Refractive index of water with respect to air: [blank in source].
+
+PHYSICS LABORATORY · TRANSCRIBED OBSERVATION NOTEBOOK                                                                            15
+Experiment 8 -- Conversion of a Galvanometer into a
+Voltmeter
+
+Original scan pages: 32-34. Page 34 is a two-page spread; both sides have been transcribed in reading order.
+
+Aim
+
+To convert the given galvanometer (of known resistance and figure of merit) into a voltmeter of desired range and
+verify the same.
+
+Principle
+
+A galvanometer cannot be used directly as a voltmeter because its resistance is not very high. A voltmeter must
+have very high resistance. A galvanometer can be converted into a voltmeter by connecting a very high resistance
+in series with it.
+
+Formulae
+
+ 1. Current for full-scale deflection in the galvanometer:
+
+                                                                 I_g = Nk
+
+Where N is the number of divisions in the galvanometer and k is the figure of merit of the galvanometer.
+ 2. Theoretical value of high resistance connected in series:
+
+                                                    R = fraction:{V}{I_g} - R_g
+
+Where Rg is the resistance of the galvanometer and V is the range of the voltmeter to be constructed.
+
+Circuit diagram and labels
+
+The circuit shows a battery and key, a rheostat, a galvanometer and a resistance box in series; the voltmeter is
+connected across the constructed instrument.
+
+ · Rh -- rheostat
+ · Ba -- battery
+ · G -- galvanometer
+ · K -- key
+ · V -- voltmeter
+ · R -- resistance box
+
+Observations
+
+ · Galvanometer resistance: Rg = 100 ohm.
+ · Figure of merit: k = 20 × 10^-6 A div^-1.
+ · Number of divisions on either side of zero of galvanometer scale: N = 30.
+ · Range of voltmeter to be constructed: V = 3 V.
+
+Calculations
+
+Current required for full-scale deflection:
+
+PHYSICS LABORATORY · TRANSCRIBED OBSERVATION NOTEBOOK                                                              16
+                                           I_g = Nk = 30×20×10^{-6} = 6×10^{-4} A
+
+Series resistance required:
+        R = fraction:{V}{I_g} - R_g = fraction:{3}{6×10^{-4}} - 100 = 5000 - 100 = 4900 \text{ohm}
+
+Result
+
+ 1. Theoretically calculated value of series resistance: 4900 ohm.
+ 2. Practically observed value of series resistance: 4700 ohm.
+
+PHYSICS LABORATORY · TRANSCRIBED OBSERVATION NOTEBOOK                                               17
+Experiment 10 -- Angle of Minimum Deviation
+
+Original scan pages: 38, 40 and 39. The prism diagram and observation table (page 40) have been placed before the final result
+line (page 39).
+
+Aim
+
+To determine the angle of minimum deviation for a prism by plotting an angle-of-incidence versus angle-of-deviation
+graph.
+
+Principle
+
+In a prism, the angle between the incident ray direction and the emergent ray is called the angle of deviation. In the
+minimum-deviation position, the ray of light passes parallel to the base of the prism.
+
+Graph
+
+The graph plots angle of deviation d against angle of incidence i. The minimum point of the curve is marked Dm, the
+angle of minimum deviation.
+
+Diagram and labels
+
+The prism diagram labels:
+ · ABC -- prism
+ · PO -- incident ray
+ · RS -- refracted ray
+ · NOP -- angle of incidence
+ · d -- angle of deviation
+
+Observations
+
+Trial                         Angle of incidence       Angle of deviation
+  1                                   [blank]                  [blank]
+  2                                   [blank]                  [blank]
+  3                                   [blank]                  [blank]
+  4                                   [blank]                  [blank]
+  5                                   [blank]                  [blank]
+  6                                   [blank]                  [blank]
+
+Result
+
+Angle of minimum deviation: Dm = [blank in source].
+
+PHYSICS LABORATORY · TRANSCRIBED OBSERVATION NOTEBOOK                                                                           18
+Experiment 11 -- Focal Length of a Convex Mirror Using a
+Convex Lens
+
+Original scan pages: 41-44.
+
+Aim
+
+To find the focal length of a convex mirror using a convex lens.
+
+Principle
+
+The distance between the optical centre and the principal focus of a convex lens is called focal length. A ray of light
+incident normally on a convex mirror appears to come from its centre. Knowing the radius of the mirror, its focal
+length can be calculated.
+
+Formula
+
+                                                          f = fraction:{R}{2}
+
+Where R is the radius of curvature of the mirror.
+
+Ray diagrams and labels
+
+Two diagrams are shown. The first uses a convex lens with an object pin and image pin. The second shows the
+convex mirror placed in the path of the rays.
+
+ · L -- convex lens
+ · P1 -- object pin
+ · P2 -- image pin
+ · O -- optical centre
+ · I -- image
+ · u -- object distance
+ · M -- position of the convex mirror
+
+Observations
+
+Trial         Object distance u (m)                    Distance MC = R (m)  Focal length f = R/2 (m)
+  1                     [blank]                                  [blank]                [blank]
+  2                     [blank]                                  [blank]                [blank]
+  3                     [blank]                                  [blank]                [blank]
+  4                     [blank]                                  [blank]                [blank]
+
+Calculations: Mean value of f = [blank in source]. Result: Focal length of the convex mirror: [blank in
+source].
+
+PHYSICS LABORATORY · TRANSCRIBED OBSERVATION NOTEBOOK                                                                    19
+Experiment 12(b) -- Refractive Index of Water
+(Mirror/Lens Wording Inconsistent)
+
+Original scan pages: 45-48.
+
+Title and source wording
+
+The heading on page 45 reads "Refractive Index of Water Using a Convex Mirror". In the aim and apparatus lines,
+"concave mirror" is written or corrected over "convex mirror". The subsequent pages refer to a convex lens, a plane
+mirror and a plane concave water lens. The different labels are retained below rather than choosing one
+interpretation.
+
+Aim
+
+To determine the refractive index of water using a [handwritten correction from "convex" to "concave"] mirror.
+
+Apparatus
+
+The line contains a correction between "convex" and "concave" mirror, followed by water, pin and metre scale.
+
+Principle
+
+When water is poured on a concave mirror of radius R, a plane convex water lens is formed. The mirror and water
+lens together behave as a new concave mirror of radius R'. By finding R and R', the refractive index of water can
+be calculated.
+
+Diagrams and observations
+
+Page 46 shows two optical diagrams involving an object, a convex lens and a plane mirror. The labels include:
+ · MM' -- plane mirror
+ · AB -- object
+ · A'B' -- image
+ · A''B'' -- image
+ · L -- convex lens
+ · f -- focal length
+
+The observations area records:
+ · Radius of curvature of convex lens, R = [blank in source] cm (the note says "C to be given").
+ · Focal length of convex lens, f = [blank in source] cm.
+ · Focal length of the combination lens, f' = [blank in source] cm (continued on page 48).
+
+Formulae as written in the notebook
+
+Page 45 gives:
+
+                                                   n_{water} = fraction:{R}{R'}
+
+Page 47 defines R as the radius of curvature of the concave mirror and R' as the radius of curvature of the concave
+mirror with water, although the surrounding page also discusses a convex lens and a plane concave water lens.
+Page 47 also gives the focal length of the plane concave water lens:
+
+                                                       f_w = fraction:{ff'}{f-f'}
+
+PHYSICS LABORATORY · TRANSCRIBED OBSERVATION NOTEBOOK                                                                20
+Where f is the focal length of the convex lens and f' is the focal length of the combination.
+The refractive-index expression on page 47 is written as:
+
+                                               n_{water} = 1 + fraction:{R}{f_w}
+
+Where R is described there as the radius of curvature of an equiconvex lens and f_w as the focal length of the
+plane concave water lens.
+
+Calculations and result
+
+ · Focal length of the combination lens, f' = [blank in source] cm.
+ · Focal length of plane concave water lens: f_w = ff'/(f-f') = [blank in source].
+ · Refractive index of water: n_water = 1 + R/f_w = [blank in source].
+ · Result line: refractive index of water with respect to air, n_water = [blank in source].
+Source inconsistency: Page 45 has n_water = R/R', while page 47 introduces n_water = 1 + R/f_w and
+uses convex-lens/water-lens terminology. No values are filled in. These equations and conflicting labels have been
+preserved as they appear in the scan.
+# Source-order repair log
+The following changes were made while grouping the material:
+ 1. Experiment 7: scan page 3 moved before scan page 2; the graph/circuit explanation precedes the measurements
+
+    and calculation.
+ 2. Experiment 5: scan page 25 moved directly after page 23; it contains the mean focal length and result for the
+
+    concave-mirror experiment, not the water experiment that begins on scan page 24.
+ 3. Experiment 8(a): scan page 27 moved before page 26; the formula and ray diagrams precede the
+
+    observation/calculation/result page.
+ 4. Experiment 3: scan page 10 rotated to portrait reading orientation and placed between pages 9 and 11.
+ 5. Experiment 6 diode entry B: scan page 35 placed between page 36 (aim/principle) and page 37
+
+    (observations/result).
+ 6. Experiment 10: scan page 40 placed before page 39 so the diagram/observation table precedes the result line.
+
+Items that remain incomplete or ambiguous in the source
+
+ · The galvanometer figure-of-merit experiment has blank readings and unfinished result lines.
+ · The first diode entry is headed forward bias but contains reverse-bias graph/result labels.
+ · The glass-shift experiment and diode experiment both carry the number "Experiment 6".
+ · A second forward-bias diode write-up appears later and is also labelled "Experiment 6".
+ · No Experiment 9 heading appears in the 48-page scan.
+ · Experiment 12(b) changes between convex/concave mirror terminology and contains two different refractive-index
+
+    expressions; no measured values are filled in.
+ · The sonometer, prism and convex-mirror experiment pages contain empty result or measurement fields.
+---
+End of transcription.
+
+PHYSICS LABORATORY · TRANSCRIBED OBSERVATION NOTEBOOK                                                               21
+

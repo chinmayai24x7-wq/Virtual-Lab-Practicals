@@ -1,0 +1,423 @@
+                CHEMISTRY LABORATORY
+
+                                                     Clean, searchable, text-based edition
+
+Source: Chemistry lab.pdf (8 scanned pages). The printed page numbers reveal that the scan was out of sequence. This
+edition restores the sequence to printed pages 18-25.
+
+Corrected source-page order: printed pages 18, 19, 20, 21, 22, 23, 24, 25. Original scan-page order used to
+produce this edition: 2, 1, 3, 4, 5, 6, 8, 7.
+
+Contents
+
+1. Experiment 14 - Determination of concentration of potassium permanganate using oxalic acid (printed pages
+18-19).
+2. Experiment 15 - Determination of concentration of potassium permanganate using ferrous ammonium
+sulphate (printed pages 20-21).
+3. Experiments 16-21 - Systematic qualitative analysis of inorganic salts (printed pages 22-25).
+4. Salt-wise analysis index for the 12 salts specified by the student.
+
+EXPERIMENT 14
+
+Determination of concentration of potassium permanganate solution using
+oxalic acid
+
+Aim: To determine the concentration (molarity) of potassium permanganate solution by titrating it against 0.1 M
+standard solution of oxalic acid.
+Theory: A known volume of the given standard oxalic acid solution is titrated against potassium permanganate
+solution in an acid medium. KMnO4 oxidises oxalic acid to carbon dioxide and water.
+
+                      2KMnO4 + 3H2SO4 + 5H2C2O4 -> K2SO4 + 2MnSO4 + 8H2O + 10CO2
+
+By knowing the volume of potassium permanganate solution required to oxidise oxalic acid, the molarity of
+KMnO4 solution is calculated.
+Materials required: Burette, pipette, conical flask, burette stand, funnel, white glazed tile, 0.1 M standard
+oxalic acid solution, potassium permanganate solution and 1 M sulphuric acid.
+
+Procedure
+(i) The burette is washed with water and rinsed with the given potassium permanganate solution. The burette is
+clamped vertically in a burette stand.
+(ii) The burette is filled with potassium permanganate solution through a funnel above the zero mark.
+(iii) The air gap is removed from the nozzle of the burette by running the solution forcefully from the burette
+nozzle.
+(iv) The funnel is removed and the initial burette reading is noted by keeping the eye exactly at the same level
+as the upper meniscus of the solution.
+(v) A 10 mL pipette is washed with water and rinsed with oxalic acid solution. Exactly 10 mL of 0.1 M oxalic acid
+solution is pipetted into a washed conical flask, and half a test tube full of 1 M H2SO4 is added.
+(vi) The solution is heated to 50-60 degrees C. The conical flask is placed over a glazed tile. The hot solution is
+titrated with potassium permanganate solution taken in the burette until a light permanent pink colour is
+obtained.
+(vii) The final burette reading is noted by reading the upper meniscus of the solution in the burette.
+(viii) The titration is repeated until concordant readings are obtained.
+
+Tabulation and calculations
+Burette: Given KMnO4 solution.
+Conical flask: 10 mL of 0.1 M oxalic acid solution + half a test tube full of 1 M H2SO4.
+Indicator: KMnO4 (self-indicator).
+Endpoint: Colourless to light pink.
+
+Chemistry Lab - searchable text edition  Page 1
+Trial / reading                          1  2  3
+Final burette reading (x)
+Initial burette reading (y)
+Volume of KMnO4, V1 = (x - y) mL
+
+Concordant burette reading: V1 = __________________ mL
+The molarity of potassium permanganate solution is calculated using the equation:
+
+                                                                 a1M1V1 = a2M2V2
+
+Coefficients: a1 = 5; a2 = 2.
+Volume of oxalic acid: V2 = 10 mL.
+Molarity of oxalic acid: M2 = 0.1 M.
+Volume of KMnO4 solution: V1 = ______ mL.
+
+                                     Molarity of KMnO4 solution, M1 = (a2M2V2) / (a1V1)
+
+                                             M1 = (2 x 0.1 x 10) / (5 x V1) = __________ M
+
+Result: Molarity of the given KMnO4 solution is __________ M.
+
+Chemistry Lab - searchable text edition                                                     Page 2
+EXPERIMENT 15
+
+Determination of concentration of potassium permanganate solution using
+ferrous ammonium sulphate
+
+Aim: To determine the concentration (molarity) of potassium permanganate solution by titrating it against 0.1 M
+standard solution of ferrous ammonium sulphate.
+
+Theory: A known volume of the given standard ferrous ammonium sulphate solution is titrated against
+potassium permanganate solution in an acid medium. KMnO4 oxidises ferrous sulphate to ferric sulphate.
+
+                  2KMnO4 + 8H2SO4 + 10FeSO4 -> K2SO4 + 2MnSO4 + 5Fe2(SO4)3 + 8H2O
+
+By knowing the volume of potassium permanganate solution required to oxidise ferrous sulphate solution, the
+molarity of KMnO4 solution is calculated.
+
+Materials required: Burette, pipette, conical flask, burette stand, funnel, white glazed tile, 0.1 M standard
+ferrous ammonium sulphate solution, potassium permanganate solution and 1 M sulphuric acid.
+
+Procedure
+(i) The burette is washed with water and rinsed with potassium permanganate solution. The burette is clamped
+vertically in a burette stand.
+
+(ii) The burette is filled with potassium permanganate solution through a funnel above the zero mark.
+
+(iii) The air gap is removed from the nozzle of the burette by running the solution forcefully from the burette
+nozzle.
+
+(iv) The funnel is removed and the initial burette reading is noted by keeping the eye exactly at the same level
+as the upper meniscus of the solution.
+
+(v) A 10 mL pipette is washed with water and rinsed with ferrous ammonium sulphate solution. Exactly 10 mL of
+0.1 M ferrous ammonium sulphate solution is pipetted into a washed conical flask, and half a test tube full of 1 M
+H2SO4 is added.
+
+(vi) The conical flask is placed over a glazed tile. The solution is titrated with potassium permanganate solution
+taken in the burette until a light permanent pink colour is obtained.
+
+(vii) The final burette reading is noted by reading the upper meniscus of the solution in the burette.
+
+(viii) The titration is repeated until concordant readings are obtained.
+
+Tabulation and calculations
+Burette: KMnO4 solution.
+Conical flask: 10 mL of 0.1 M FAS solution + half a test tube full of 1 M H2SO4.
+Indicator: KMnO4 (self-indicator).
+Endpoint: Colourless to light pink.
+
+Trial / reading                          1  2  3
+Final burette reading (x)
+Initial burette reading (y)
+Volume of KMnO4, V1 = (x - y) mL
+
+Concordant burette reading: V1 = __________________ mL
+The molarity of potassium permanganate solution is calculated using the equation:
+
+                                                                 a1M1V1 = a2M2V2
+
+Coefficients: a1 = 5; a2 = 1.
+Volume of FAS solution: V2 = 10 mL.
+Molarity of FAS solution: M2 = 0.1 M.
+Volume of KMnO4 solution: V1 = ______ mL.
+
+                                     Molarity of KMnO4 solution, M1 = (a2M2V2) / (a1V1)
+
+                                             M1 = (1 x 0.1 x 10) / (5 x V1) = __________ M
+
+Result: Molarity of the given KMnO4 solution is __________ M.
+
+Chemistry Lab - searchable text edition                                                     Page 3
+EXPERIMENTS 16-21
+
+Systematic qualitative analysis of inorganic salts
+
+Aim: To detect one anion and one cation in the given inorganic salt.
+
+I. Preliminary tests                             Possible observations / entries
+                                                 Crystalline solid / Amorphous solid
+  Test                                           White / Light pink
+  1. State                                       Soluble / Insoluble
+  2. Colour
+  3. Solubility in water (salt + water, shaken)
+
+II. Detection of anions
+
+1. Detection of group of anions
+
+Experiment                               Observation                                 Inference
+
+a) Salt + dilute H2SO4.                  Brisk effervescence with evolution of a     Group I is present. Carbonate (CO3^2-) is
+                                         colourless gas.                             present.
+
+b) Salt in a dry test tube +             No effervescence.                           Group I is absent. Carbonate (CO3^2-) is
+concentrated H2SO4 (heated if                                                        absent.
+necessary).
+                                                                                     Group II is present. Chloride (Cl-) is
+Same test (b).                           A colourless gas is evolved, which gives    present.
+                                         white fumes with a glass rod dipped in
+                                         ammonium hydroxide.                         Group II is present. Bromide (Br-) is
+                                                                                     present.
+Same test (b).                           Reddish-brown gas is evolved; the
+                                         solution turns brown.                       Group II is absent. Chloride (Cl-) and
+                                                                                     bromide (Br-) are absent.
+Same test (b).                           Characteristic gas is not evolved.
+                                                                                     Group II is present. Nitrate (NO3-) is
+c) Above solution + one piece of         Reddish-brown gas is evolved.               present.
+copper turnings / paper ball; heat.      Reddish-brown gas is not evolved.
+                                                                                     Group II is absent. Nitrate (NO3-) is
+Same test (c).                                                                       absent.
+
+d) Solution of the salt + 3 drops of     White precipitate insoluble in dilute HCl.  Group III is present. Sulphate (SO4^2-) is
+barium chloride solution.                                                            present and confirmed.
+
+2. Confirmatory tests for anions
+
+Anion / test             Procedure                                           Observation                  Inference
+                                                                                                          Carbonate is
+Carbonate (CO3^2-)       Salt + dilute H2SO4. Pass the liberated gas         Lime water turns milky.      confirmed.
+                         into a test tube containing lime water.                                          Chloride is confirmed.
+                                                                             Curdy white precipitate,
+Chloride (Cl-) - silver  Salt + dilute HNO3 + 2 drops of silver nitrate      soluble in excess            Bromide is confirmed.
+nitrate test             solution.                                           ammonium hydroxide.
+                                                                                                          Nitrate is confirmed.
+Bromide (Br-) - silver   Salt + dilute HNO3 + 2 drops of silver nitrate      Pale yellow precipitate,
+nitrate test             solution.                                           sparingly soluble in excess
+                                                                             ammonium hydroxide.
+Nitrate (NO3-) - brown   Solution of salt in water + equal volume of
+ring test                freshly prepared Mohr's salt solution. Add 5        Brown ring at the junction
+                         drops of concentrated H2SO4 along the sides         of the two solutions.
+                         of the test tube without shaking.
+
+Chemistry Lab - searchable text edition                                                                                           Page 4
+III. Detection of cations
+
+1. Analysis of zero-group cation
+
+Experiment                                Observation                                Inference
+
+a) Salt + sodium hydroxide                Pungent smell of ammonia gas, which gives  Group 0 is present. Ammonium (NH4+)
+solution. Boil.                           white fumes with a glass rod dipped in     is present.
+                                          concentrated HCl.
+
+Same test (a).                            No pungent smell of ammonia.               Group 0 is absent. Ammonium (NH4+) is
+                                                                                     absent.
+
+b) Confirmatory test for ammonium (NH4+): Nessler's reagent test. Solution of salt in water + one drop
+of Nessler's reagent. Observation: reddish-brown precipitate. Inference: ammonium is confirmed.
+
+2. Preparation of original solution (O.S.)
+
+Experiment                                Observation                    Inference
+
+a) Salt + a few drops of water; shake.    Soluble / insoluble.           If soluble, the original solution of the salt is
+                                                                         prepared in water.
+
+(If insoluble in water) b) Salt + dilute  Soluble.                       The original solution of the salt is prepared in
+HCl; shake.                                                              dilute HCl.
+
+3. Detection of group of cations
+
+Experiment                                Observation                    Inference
+                                                                         Group I is present.
+a) O.S. + dilute HCl.                     White precipitate.             Group I is absent.
+                                                                         Group II is present.
+Same test (a).                            No precipitate.                Group II is absent.
+                                                                         Group III is present. May be Aluminium (Al^3+).
+b) O.S. + dilute HCl + hydrogen sulphide. Black precipitate.
+                                                                         Group III is absent.
+Same test (b).                            No precipitate.                Group IV is present.
+
+c) O.S. + ammonium chloride + excess      Gelatinous white precipitate.  May be Zinc (Zn^2+).
+ammonium hydroxide.                                                      May be Manganese (Mn^2+).
+                                                                         Group IV is absent.
+Same test (c).                            No precipitate.                Group V is present. May be Barium (Ba^2+) or
+                                                                         Strontium (Sr^2+) or Calcium (Ca^2+).
+d) O.S. + ammonium chloride + excess      White / flesh-coloured
+ammonium hydroxide + hydrogen             precipitate.                   Group V is absent. The source sheet states:
+sulphide.                                                                Therefore, Group VI is present.
+
+Same test (d).                            White precipitate.
+
+Same test (d).                            Flesh-coloured precipitate.
+
+Same test (d).                            No precipitate.
+
+e) O.S. + ammonium chloride + excess      White precipitate.
+ammonium hydroxide + ammonium
+carbonate solution.
+
+Same test (e).                            No precipitate.
+
+4. Confirmatory tests for cations
+Group III - Aluminium (Al^3+):
+
+Experiment                                Observation                                     Inference
+
+a) O.S. + 3 drops of sodium hydroxide     Gelatinous white precipitate soluble in excess  Aluminium (Al^3+) is
+solution.                                 sodium hydroxide solution to give a clear       confirmed.
+                                          solution.
+
+b) To the above clear solution + solid    Gelatinous white precipitate reappears.
+ammonium chloride. Boil and cool.
+
+Chemistry Lab - searchable text edition                                                                                     Page 5
+Group IV - Zinc (Zn^2+) and Manganese (Mn^2+):
+
+Experiment                               Observation                                    Inference
+
+O.S. + 3 drops of sodium hydroxide       White precipitate soluble in excess sodium     Zinc (Zn^2+) is confirmed.
+solution.                                hydroxide solution.
+
+Same test.                               White precipitate turns brown when exposed to  Manganese (Mn^2+) is
+                                         air.                                           confirmed.
+
+Group V - Barium (Ba^2+), Strontium (Sr^2+) and Calcium (Ca^2+):
+
+Experiment                                           Observation                     Inference
+
+a) O.S. + dilute acetic acid + potassium chromate    Yellow precipitate.             Barium (Ba^2+) is present.
+solution.
+
+Same test (a).                                       No yellow precipitate.          Barium (Ba^2+) is absent.
+
+b) O.S. + ammonium sulphate solution.                White precipitate.              Strontium (Sr^2+) is present.
+
+Same test (b).                                       No white precipitate.           Strontium (Sr^2+) is absent.
+
+c) O.S. + ammonium oxalate solution.                 White precipitate.              Calcium (Ca^2+) is present.
+
+d) Flame test: Salt + 1 drop of concentrated HCl in  Apple green flame.              Barium (Ba^2+) is confirmed.
+a watch glass. The paste is held in a non-luminous
+Bunsen flame using a platinum wire / glass rod /
+splinter.
+
+Same flame test.                                     Crimson red flame.              Strontium (Sr^2+) is confirmed.
+
+Same flame test.                                     Brick red flame.                Calcium (Ca^2+) is confirmed.
+
+Group VI - Magnesium (Mg^2+):
+
+O.S. + ammonium chloride + ammonium hydroxide + disodium hydrogen phosphate solution. Scratch the sides
+of the test tube with a glass rod. Observation: white precipitate. Inference: magnesium (Mg^2+) is confirmed.
+
+IV. Result                            Result
+                                      ________________________________________
+  Entry                               ________________________________________
+  Anion                               ________________________________________
+  Cation
+  Given inorganic salt
+
+Chemistry Lab - searchable text edition                                                                               Page 6
+SALT-WISE ANALYSIS INDEX
+
+The following index maps the 12 salts specified by the student to the anion and cation tests present in the supplied
+qualitative-analysis procedure (Experiments 16-21). The listed tests are the applicable tests in the manual; no test result is
+assumed.
+
+No. Salt (formula)      Anion and test(s)                              Cation and test(s)
+
+1  Ammonium chloride    Chloride, Cl-: Group II dry-test procedure;    Ammonium, NH4+: boil with NaOH; ammonia
+                        confirm with dilute HNO3 + AgNO3 (curdy        smell / white fumes with HCl. Confirm with
+   (NH4Cl)              white precipitate, soluble in excess NH4OH).   Nessler's reagent (reddish-brown precipitate).
+
+2  Aluminium sulphate   Sulphate, SO4^2-: add BaCl2; white             Aluminium, Al^3+: Group III test with NH4Cl +
+                        precipitate insoluble in dilute HCl.           excess NH4OH (gelatinous white precipitate);
+   (Al2(SO4)3)                                                         confirm with NaOH solubility and
+                                                                       reprecipitation after adding NH4Cl, boiling and
+                                                                       cooling.
+
+3  Manganese sulphate   Sulphate, SO4^2-: add BaCl2; white             Manganese, Mn^2+: Group IV test with NH4Cl
+                        precipitate insoluble in dilute HCl.           + excess NH4OH + H2S (flesh-coloured
+   (MnSO4)                                                             precipitate); confirm when NaOH gives a white
+                                                                       precipitate that turns brown in air.
+
+4  Zinc carbonate       Carbonate, CO3^2-: add dilute H2SO4 (brisk     Zinc, Zn^2+: Group IV test; NaOH gives a
+                        effervescence); pass gas into lime water       white precipitate soluble in excess NaOH.
+   (ZnCO3)              (turns milky).
+
+5  Barium chloride      Chloride, Cl-: Group II dry-test procedure;    Barium, Ba^2+: Group V confirmatory test
+                        confirm with dilute HNO3 + AgNO3 (curdy        with dilute acetic acid + potassium chromate
+   (BaCl2)              white precipitate, soluble in excess NH4OH).   (yellow precipitate); flame test (apple green).
+
+6  Ammonium bromide     Bromide, Br-: dry salt + concentrated H2SO4    Ammonium, NH4+: boil with NaOH; ammonia
+                        (reddish-brown gas / brown solution); confirm  smell / white fumes with HCl. Confirm with
+   (NH4Br)              with dilute HNO3 + AgNO3 (pale yellow          Nessler's reagent (reddish-brown precipitate).
+                        precipitate, sparingly soluble in excess
+                        NH4OH).
+
+7  Calcium carbonate    Carbonate, CO3^2-: add dilute H2SO4 (brisk     Calcium, Ca^2+: Group V confirmatory test
+                        effervescence); pass gas into lime water       with ammonium oxalate (white precipitate);
+   (CaCO3)              (turns milky).                                 flame test (brick red).
+
+8  Magnesium sulphate   Sulphate, SO4^2-: add BaCl2; white             Magnesium, Mg^2+: Group VI test with NH4Cl
+                        precipitate insoluble in dilute HCl.           + NH4OH + disodium hydrogen phosphate;
+   (MgSO4)                                                             scratch the test-tube sides (white precipitate).
+
+9  Strontium nitrate    Nitrate, NO3-: copper turnings / paper ball    Strontium, Sr^2+: Group V test with
+                        test gives reddish-brown gas; confirm with     ammonium sulphate (white precipitate); flame
+   (Sr(NO3)2)           brown ring test using Mohr's salt and          test (crimson red).
+                        concentrated H2SO4.
+
+10 Magnesium carbonate  Carbonate, CO3^2-: add dilute H2SO4 (brisk     Magnesium, Mg^2+: Group VI test with NH4Cl
+          (MgCO3)       effervescence); pass gas into lime water       + NH4OH + disodium hydrogen phosphate;
+                        (turns milky).                                 scratch the test-tube sides (white precipitate).
+11 Barium nitrate
+          (Ba(NO3)2)    Nitrate, NO3-: copper turnings / paper ball    Barium, Ba^2+: Group V confirmatory test
+                        test gives reddish-brown gas; confirm with     with dilute acetic acid + potassium chromate
+                        brown ring test using Mohr's salt and          (yellow precipitate); flame test (apple green).
+                        concentrated H2SO4.
+
+12 Strontium chloride   Chloride, Cl-: Group II dry-test procedure;    Strontium, Sr^2+: Group V test with
+          (SrCl2)       confirm with dilute HNO3 + AgNO3 (curdy        ammonium sulphate (white precipitate); flame
+                        white precipitate, soluble in excess NH4OH).   test (crimson red).
+
+Chemistry Lab - searchable text edition                                                                                  Page 7
+Quick ion checklist                      Salts in this list
+                                         1. Ammonium chloride; 5. Barium chloride; 12. Strontium chloride.
+  Anion                                  6. Ammonium bromide.
+  Chloride (Cl-)                         4. Zinc carbonate; 7. Calcium carbonate; 10. Magnesium carbonate.
+  Bromide (Br-)                          9. Strontium nitrate; 11. Barium nitrate.
+  Carbonate (CO3^2-)                     2. Aluminium sulphate; 3. Manganese sulphate; 8. Magnesium sulphate.
+  Nitrate (NO3-)
+  Sulphate (SO4^2-)
+
+Cation groups represented                Salt(s)
+                                         1. Ammonium chloride; 6. Ammonium bromide.
+  Cation                                 2. Aluminium sulphate.
+  Ammonium (NH4+) - Group 0              4. Zinc carbonate.
+  Aluminium (Al^3+) - Group III          3. Manganese sulphate.
+  Zinc (Zn^2+) - Group IV                5. Barium chloride; 11. Barium nitrate.
+  Manganese (Mn^2+) - Group IV           7. Calcium carbonate.
+  Barium (Ba^2+) - Group V               9. Strontium nitrate; 12. Strontium chloride.
+  Calcium (Ca^2+) - Group V              8. Magnesium sulphate; 10. Magnesium carbonate.
+  Strontium (Sr^2+) - Group V
+  Magnesium (Mg^2+) - Group VI
+
+Scope note: This PDF transcribes the supplied manual and then maps its listed qualitative tests to the 12 salts named by
+the student. The scan contains general test procedures and result tables, not completed observation records for each of the
+12 salts. Perform the tests and record the actual observations during the practical.
+
+Chemistry Lab - searchable text edition                                                                        Page 8
+
