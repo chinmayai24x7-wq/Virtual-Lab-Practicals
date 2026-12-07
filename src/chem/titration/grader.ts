@@ -1,6 +1,7 @@
 import { EventLog } from '../../core/eventLog'
 import { makeSheet, row, type MarkSheet } from '../../core/scheme'
 import { parseNumber } from '../../core/units'
+import { normText } from '../../core/text'
 import { accuracyMarks, molarityFromTitre, STD, type TitrationTruth } from './model'
 
 export type TitrationRecord = {
@@ -25,8 +26,8 @@ export function gradeTitration(rec: TitrationRecord, truth: TitrationTruth, log:
   if (conc === null) rows.push(row('accuracy', 'Accuracy of titre', 3, 0, 'Concordant titre missing or not a number'))
   else { const err = Math.abs(conc - truth.trueTitreMl); rows.push(row('accuracy', 'Accuracy of titre', 3, accuracyMarks(err), `Titre error ${err.toFixed(2)} cm³`)) }
   // formula (1)
-  const f = rec.formula.toLowerCase().replace(/\s+/g, '')
-  const fOk = (f.includes('a1m1v1') && f.includes('a2m2v2')) || /m1=\(?a2m2v2\)?\/\(?a1v1\)?/.test(f)
+  const f = normText(rec.formula)
+  const fOk = (f.includes('a1m1v1') && f.includes('a2m2v2')) || /m1=\(?a2m2v2\)?\/\(?a1v1\)?/.test(f) || /m1=\(?a2m2v2\)?\/\(?a1\)?\(?v1\)?/.test(f)
   rows.push(row('formula', 'Formula', 1, fOk ? 1 : 0, fOk ? 'a1M1V1 = a2M2V2 written' : 'Write a1M1V1 = a2M2V2 or M1 = a2M2V2 / a1V1'))
   // substitution (1)
   const { a1, a2 } = STD[truth.kind]

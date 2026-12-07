@@ -1,9 +1,10 @@
 import { EventLog } from '../core/eventLog'
 import { makeSheet, row, type MarkSheet } from '../core/scheme'
 import { parseNumber } from '../core/units'
+import { normText } from '../core/text'
 import type { PhysExperiment, PhysRecord, Truth } from './types'
 
-const norm = (s: string) => s.toLowerCase().replace(/[\s_*·.,;:()\[\]{}^]/g, '').replace(/²/g, '2').replace(/ohm/g, 'ω').replace(/⁻¹/g, '-1')
+const norm = normText
 
 /** Fixed rubric: 2,2,2,2,3,4,3,2 (KSEAB physics practical scheme). */
 export function gradePhysics(exp: PhysExperiment, rec: PhysRecord, truth: Truth, log: EventLog): MarkSheet {
@@ -58,7 +59,7 @@ export function gradePhysics(exp: PhysExperiment, rec: PhysRecord, truth: Truth,
 /** Test/practice helper: what a perfect student would write. */
 export function perfectPhysRecord(exp: PhysExperiment, truth: Truth, log: EventLog): PhysRecord {
   for (const id of exp.required) log.push('item.placed', { id })
-  const rows = exp.setting.values.slice(0, Math.max(exp.minRows, 4)).map(sv => { const m = exp.measure(truth, sv, null); const r: Record<string, string> = {}; for (const c of exp.columns) r[c.key] = String(c.measured ? m[c.key] : sv); return r })
+  const rows = exp.setting.values.map(sv => { const m = exp.measure(truth, sv, null); const r: Record<string, string> = {}; for (const c of exp.columns) r[c.key] = String(c.measured ? m[c.key] : sv); return r })
   const parsed = rows.map(r => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, Number(v)])))
   const val = exp.reference(parsed, truth) ?? exp.answer(truth)
   return {

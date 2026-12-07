@@ -94,12 +94,10 @@ export const P6: PhysExperiment = {
   simulate: seed => ({ Is: round(makeRng(seed).range(1.0, 1.6), 2) * 1e-8 }),
   measure: (t, V, rng) => { const i = t.Is * (Math.exp(V / NVT) - 1) * 1000; return { I: round(rng ? rng.normal(i, i * 0.015) : i, 3) } },
   reference: rows => {
-    const s = [...rows].sort((a, b) => a.V - b.V)
-    for (let k = 0; k < s.length - 1; k++) {
-      if (s[k].I < 1 && s[k + 1].I >= 1) { const a = Math.log(s[k].I), b = Math.log(s[k + 1].I); return s[k].V + ((s[k + 1].V - s[k].V) * (0 - a)) / (b - a) }
-    }
-    return null
+    const s = [...rows].sort((a, b) => a.V - b.V); if (s.length < 2) return null
+    const p = s[s.length - 2], q = s[s.length - 1]   // steep part: line through the last two points, extended to I = 0
+    return q.V - (q.I * (q.V - p.V)) / (q.I - p.I)
   },
-  answer: t => NVT * Math.log(1e-3 / t.Is + 1), answerLabel: 'Cut-in voltage (where the current reaches 1 mA)', answerUnit: 'V', answerTolerance: 0.1, readingTolerance: 0.06,
+  answer: () => 0.7 - NVT, answerLabel: 'Cut-in voltage OP (steep part of the curve extended to the V-axis)', answerUnit: 'V', answerTolerance: 0.1, readingTolerance: 0.06,
   graph: { x: 'V', y: 'I', title: 'I versus V (forward bias)', xLabel: 'Forward voltage V (V)', yLabel: 'Forward current I (mA)', kind: 'curve' },
 }

@@ -39,8 +39,7 @@ export function gradeSalt(rec: SaltRecord, salt: Salt, log: EventLog): MarkSheet
   const agOk = groupNum(rec.anionGroup) === ag, anOk = matches(rec.anion, ANION_ALIASES[salt.anion])
   const performedA = ANION_CONFIRM[salt.anion].filter(t => log.has('test', e => e.data?.id === t)).length
   const wrote = (txt: string, obs: string[]) => { const k = norm(txt); return obs.some(o => k.includes(norm(o))) }
-  const aObs = runTest(salt, ANION_CONFIRM[salt.anion].slice(-1)[0]).cue
-  const aKeys = [aObs.ppt, aObs.colour, aObs.gas].filter(Boolean) as string[]
+  const aKeys = ANION_CONFIRM[salt.anion].flatMap(t => { const c = runTest(salt, t).cue; return [c.ppt, c.colour, c.gas] }).filter(Boolean) as string[]
   const aConfirm = (performedA > 0 ? 1 : 0) + (wrote(rec.anionConfirm, aKeys) ? 1 : 0)
   rows.push(row('anion.group', 'Acid radical: group', 1, agOk ? 1 : 0, agOk ? `Group ${ag} correct` : `Expected group ${ag}`))
   rows.push(row('anion.radical', 'Acid radical: identification', 1, anOk ? 1 : 0, anOk ? `${ANION_NAMES[salt.anion]} correct` : 'Radical identified incorrectly'))
@@ -48,8 +47,7 @@ export function gradeSalt(rec: SaltRecord, salt: Salt, log: EventLog): MarkSheet
   // basic radical
   const cgOk = groupNum(rec.cationGroup) === cg, cnOk = matches(rec.cation, CATION_ALIASES[salt.cation])
   const performedC = CATION_CONFIRM[salt.cation].filter(t => log.has('test', e => e.data?.id === t)).length
-  const cObs = runTest(salt, CATION_CONFIRM[salt.cation].slice(-1)[0]).cue
-  const cKeys = [cObs.ppt, cObs.flame, cObs.gas, cObs.colour].filter(Boolean) as string[]
+  const cKeys = CATION_CONFIRM[salt.cation].flatMap(t => { const c = runTest(salt, t).cue; return [c.ppt, c.flame, c.gas, c.colour] }).filter(Boolean) as string[]
   const cConfirm = (performedC > 0 ? 1 : 0) + (wrote(rec.cationConfirm, cKeys) ? 1 : 0)
   rows.push(row('cation.group', 'Basic radical: group', 1, cgOk ? 1 : 0, cgOk ? `Group ${cg} correct` : `Expected group ${cg}`))
   rows.push(row('cation.radical', 'Basic radical: identification', 1, cnOk ? 1 : 0, cnOk ? `${CATION_NAMES[salt.cation]} correct` : 'Radical identified incorrectly'))
