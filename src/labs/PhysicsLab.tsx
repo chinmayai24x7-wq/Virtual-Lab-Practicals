@@ -10,7 +10,7 @@ import type { PhysExperiment, PhysRecord } from '../physics/types'
 import { Block } from '../scene/models'
 import { BENCH_Y } from '../scene/Room'
 import { useHands } from '../scene/handsStore'
-import { RIG_CUSTOM, Rig } from './rigs'
+import { Rig, useRig } from './rigs'
 
 const NOTE = (t: string) => <div style={{ fontSize: 13, padding: '6px 2px' }}>{t}</div>
 
@@ -54,7 +54,8 @@ export function PhysicsLab({ exp, onExit }: { exp: PhysExperiment; onExit: () =>
   const E = truth.E, Rg = truth.Rg, k = truth.k, R = setting
   const thS = exp.id === 'P3' ? (E * S) / ((R * (Rg + S) + Rg * S) * k) : 0
 
-  const blocks = placed.filter(id => !(RIG_CUSTOM[exp.id] ?? []).includes(id))
+  const customIds = useRig(exp.id).custom
+  const blocks = placed.filter(id => !customIds.includes(id))
   const hint = !placed.length ? 'Pick the items this experiment needs from the two drawers. Consumables are on the left, instruments on the right.' : !ready ? `Still to place: ${missing.map(lbl).join(', ')}.` : `Set the ${exp.setting.label} with the arrows, press Take reading, read the instruments and enter the values in your record table.`
   const scene = (
     <group>
