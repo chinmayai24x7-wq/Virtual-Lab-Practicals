@@ -11,6 +11,8 @@ import type { TestId, Cue } from '../chem/salt/tests'
 import { Bottle, TestTube, Bunsen, Block } from '../scene/models'
 import { BENCH_Y } from '../scene/Room'
 import { useBench } from '../ui/useBench'
+import { useClassic } from '../scene/look'
+import { SaltScene, saltSlots } from '../scene/enhanced/salt'
 import { useHands } from '../scene/handsStore'
 import type { DrawerItem } from '../ui/Drawer'
 import type { V3 } from '../scene/handsRig'
@@ -65,13 +67,14 @@ const CATION: T[] = [
 ]
 const ALL = [...CHEM, ...APP]
 const SLOT: Record<string, V3> = {}
-CHEM.forEach((c, i) => { SLOT[c.id] = [-0.7 + (i % 6) * 0.13, BENCH_Y, 0.42 - Math.floor(i / 6) * 0.2] })
+CHEM.forEach((c, i) => { SLOT[c.id] = [-0.78 + (i % 6) * 0.15, BENCH_Y, 0.42 - Math.floor(i / 6) * 0.2] })
 SLOT.testtube = [0.35, BENCH_Y, 0.1]; SLOT.rack = [0.35, BENCH_Y, 0.1]; SLOT.bunsen = [0.62, BENCH_Y, 0.0]; SLOT.glassrod = [0.45, BENCH_Y + 0.01, 0.4]; SLOT.watchglass = [0.68, BENCH_Y, 0.3]; SLOT.copper = [0.2, BENCH_Y, 0.38]
 const PPT: Record<string, string> = { white: '#F8F8F4', 'gelatinous white': '#F4F4EC', 'curdy white': '#FAFAF5', 'pale yellow': '#EBE59A', yellow: '#F2D030', 'reddish-brown': '#9A4A2A', flesh: '#E7B9A4', brown: '#8A5A33', milky: '#EDEDE6' }
 const FLAME: Record<string, string> = { 'apple green': '#9BE35B', 'crimson red': '#D81F3A', 'brick red': '#E2562B' }
 
 export function SaltLab({ onExit }: { onExit: () => void }) {
   const { attemptSeed } = useLab()
+  const classic = useClassic(); const slots = classic ? SLOT : saltSlots(CHEM.map(c => c.id))
   const salt = useMemo(() => makeRng(attemptSeed).pick(SALTS), [attemptSeed])
   const logRef = useRef(EventLog.restore(`vlab.log.C3.${attemptSeed}`))
   const [placed, setPlaced] = useBench<string[]>(`vlab.bench.C3.${attemptSeed}.placed`, []); const [toast, setToast] = useState<string | null>(null)
@@ -81,18 +84,19 @@ export function SaltLab({ onExit }: { onExit: () => void }) {
   const reach = useHands(s => s.reach)
   const say = (m: string) => { setToast(m); setTimeout(() => setToast(t => (t === m ? null : t)), 3200) }
   const lbl = (id: string) => ALL.find(x => x.id === id)?.label ?? id
-  const pick = (id: string) => { if (placed.includes(id)) return; setPlaced(p => [...p, id]); logRef.current.push('item.placed', { id }); const p = SLOT[id]; if (p) reach(p[0] < 0 ? 'left' : 'right', [p[0], p[1] + 0.2, p[2]], { grip: true }) }
+  const pick = (id: string) => { if (placed.includes(id)) return; setPlaced(p => [...p, id]); logRef.current.push('item.placed', { id }); const p = slots[id]; if (p) reach(p[0] < 0 ? 'left' : 'right', [p[0], p[1] + 0.2, p[2]], { grip: true }) }
   const run = (t: T) => {
     const miss = t.needs.filter(n => !placed.includes(n)); if (miss.length) return say(`Place on the bench first: ${miss.map(lbl).join(', ')}`)
     const o = performTest(salt, t.id, logRef.current); setObs(l => [{ text: `${t.label}: ${o.text}`, cue: o.cue }, ...l].slice(0, 40)); setMark(m => m + 1)
-    reach('left', [SLOT[t.needs[1] ?? 'salt'][0], BENCH_Y + 0.2, SLOT[t.needs[1] ?? 'salt'][2]], { grip: true, holdMs: 900 }); reach('right', [0.35, BENCH_Y + 0.2, 0.1], { grip: true, holdMs: 900 })
+    const from = slots[t.needs[1] ?? 'salt']
+    reach('left', [from[0], from[1] + 0.2, from[2]], { grip: true, holdMs: 900 }); reach('right', [slots.testtube[0], BENCH_Y + 0.25, slots.testtube[2]], { grip: true, holdMs: 900 })
   }
   const look = () => { const o = `State: ${salt.state.toLowerCase()} solid. Colour: ${salt.colour.toLowerCase()}.`; logRef.current.push('prelim.look'); setObs(l => [{ text: `Look at the salt: ${o}`, cue: {} }, ...l]) }
   const last = obs[0]?.cue ?? {}
   const sheet = useMemo(() => gradeSalt(rec, salt, logRef.current), [rec, salt, marks, mark])
   const logLines = [...obs].reverse().map(o => ({ text: o.text }))
 
-  const scene = (
+  const scene = !classic ? <SaltScene placed={placed} chemicals={CHEM} cue={last} run={mark || obs.length} /> : (
     <group>
       {CHEM.filter(c => placed.includes(c.id)).map(c => <Bottle key={c.id} position={SLOT[c.id]} color={c.color ?? '#aaa'} label={c.short} />)}
       {placed.includes('rack') && <mesh position={[0.35, BENCH_Y + 0.03, 0.1]}><boxGeometry args={[0.3, 0.06, 0.08]} /><meshStandardMaterial color="#B8905F" /></mesh>}
@@ -124,7 +128,7 @@ export function SaltLab({ onExit }: { onExit: () => void }) {
   return (
     <>
       <LabFrame title="Salt analysis" subtitle="Find one acid radical and one basic radical" leftTitle="Chemicals" rightTitle="Apparatus" leftItems={CHEM} rightItems={APP} placed={new Set(placed)} onPick={pick}
-        scene={scene} overlay={overlay} hint={hint} toast={toast} onRecord={() => setBook(true)} onMarks={() => { setBook(false); setMarks(true) }} onExit={onExit} />
+        view={0.8} tilt={0.5} scene={scene} overlay={overlay} hint={hint} toast={toast} onRecord={() => setBook(true)} onMarks={() => { setBook(false); setMarks(true) }} onExit={onExit} />
       {book && <SaltBook rec={rec} setRec={setRec} log={logLines} onClose={() => setBook(false)} />}
       {marks && <MarksPanel bestId="C3" sheet={sheet} title="Marks: salt analysis (10)" onClose={() => setMarks(false)} />}
     </>

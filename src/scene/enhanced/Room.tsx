@@ -8,15 +8,15 @@ import { makeRng } from '../../core/rng'
 export const BENCH_Y = 0.93
 export const LOOK_Y = 1.1
 
-/** Frames `halfWidth` metres of bench in the space left between the two drawers. */
-export function CameraRig({ halfWidth = 0.86 }: { halfWidth?: number }) {
+/** Frames `halfWidth` metres of bench in the space left between the two drawers. tilt = camera pitch in radians. */
+export function CameraRig({ halfWidth = 0.86, tilt = 0.41, lookY = LOOK_Y }: { halfWidth?: number; tilt?: number; lookY?: number }) {
   const { camera, size } = useThree()
   useFrame(() => {
     const usable = size.width > 760 && size.width > size.height ? size.width - 460 : size.width
-    const dist = THREE.MathUtils.clamp(halfWidth / (0.384 * (usable / size.height)), 1.6, 4.2)
-    const x = 0, y = LOOK_Y + dist * 0.4, z = dist * 0.917
-    if (camera.position.x === x && camera.position.y === y && camera.position.z === z) return
-    camera.position.set(x, y, z); camera.lookAt(0, LOOK_Y, 0)
+    const dist = THREE.MathUtils.clamp(halfWidth / (0.384 * (usable / size.height)), 1.15, 4.2)
+    const y = lookY + dist * Math.sin(tilt), z = dist * Math.cos(tilt)
+    if (camera.position.y === y && camera.position.z === z) return
+    camera.position.set(0, y, z); camera.lookAt(0, lookY, 0)
   })
   return null
 }

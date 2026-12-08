@@ -11,7 +11,7 @@ import { Block } from '../scene/models'
 import { BENCH_Y } from '../scene/Room'
 import { useBench } from '../ui/useBench'
 import { useHands } from '../scene/handsStore'
-import { RIG_CUSTOM, Rig } from './rigs'
+import { useRig, Rig } from './rigs'
 
 const NOTE = (t: string) => <div style={{ fontSize: 13, padding: '6px 2px' }}>{t}</div>
 
@@ -39,6 +39,7 @@ export function PhysicsLab({ exp, onExit }: { exp: PhysExperiment; onExit: () =>
   const [panel, setPanel] = useState(false); const [book, setBook] = useState(false); const [marks, setMarks] = useState(false); const [S, setS] = useBench(`${bk}.S`, 500)
   const [rec, setRec] = usePersisted<PhysRecord>(`vlab.rec.${exp.id}.${attemptSeed}`, emptyPhys(exp))
   const reach = useHands(s => s.reach)
+  const rig = useRig(exp.id)
   const say = (m: string) => { setToast(m); setTimeout(() => setToast(t => (t === m ? null : t)), 3000) }
   const setting = exp.setting.values[idx]
   const measured = useMemo(() => exp.measure(truth, setting, makeRng(attemptSeed * 977 + idx * 131 + 5)), [exp, truth, setting, attemptSeed, idx])
@@ -56,7 +57,7 @@ export function PhysicsLab({ exp, onExit }: { exp: PhysExperiment; onExit: () =>
   const E = truth.E, Rg = truth.Rg, k = truth.k, R = setting
   const thS = exp.id === 'P3' ? (E * S) / ((R * (Rg + S) + Rg * S) * k) : 0
 
-  const blocks = placed.filter(id => !(RIG_CUSTOM[exp.id] ?? []).includes(id))
+  const blocks = placed.filter(id => !rig.custom.includes(id))
   const hint = !placed.length ? 'Pick the items this experiment needs from the two drawers. Consumables are on the left, instruments on the right.' : !ready ? `Still to place: ${missing.map(lbl).join(', ')}.` : `Set the ${exp.setting.label} with the arrows, press Take reading, read the instruments and enter the values in your record table.`
   const scene = (
     <group>
@@ -89,7 +90,7 @@ export function PhysicsLab({ exp, onExit }: { exp: PhysExperiment; onExit: () =>
   return (
     <>
       <LabFrame title={exp.title} subtitle={exp.id} leftTitle="Items" rightTitle="Instruments" leftItems={exp.leftItems} rightItems={exp.rightItems} placed={new Set(placed)} onPick={pick}
-        scene={scene} overlay={overlay} hint={hint} toast={toast} onRecord={() => setBook(true)} onMarks={() => { setBook(false); setMarks(true) }} onExit={onExit} />
+        view={rig.view} tilt={rig.tilt} lookY={rig.lookY} scene={scene} overlay={overlay} hint={hint} toast={toast} onRecord={() => setBook(true)} onMarks={() => { setBook(false); setMarks(true) }} onExit={onExit} />
       {book && <PhysBook exp={exp} rec={rec} setRec={setRec} truthGiven={given} onClose={() => setBook(false)} />}
       {marks && <MarksPanel bestId={exp.id} sheet={sheet} title={`Marks: ${exp.title} (20)`} onClose={() => setMarks(false)} />}
     </>

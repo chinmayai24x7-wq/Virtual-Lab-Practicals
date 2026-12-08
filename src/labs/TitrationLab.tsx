@@ -34,7 +34,7 @@ const CLASSIC_SLOT: Record<string, V3> = {
 }
 const NEW_SLOT: Record<string, V3> = {
   kmno4: [-0.52, BENCH_Y, 0.2], std: [-0.38, BENCH_Y, 0.2], h2so4: [-0.24, BENCH_Y, 0.2], water: [-0.45, BENCH_Y, 0.02],
-  'burette-stand': [0.05, BENCH_Y, -0.05], flask: [0.05, BENCH_Y + 0.02, -0.05], tile: [0.05, BENCH_Y + 0.012, -0.05], funnel: [0.3, BENCH_Y, 0.2], pipette: [0.3, BENCH_Y + 0.016, 0.33], bunsen: [0.5, BENCH_Y, -0.05], thermometer: [0.36, BENCH_Y, -0.1],
+  'burette-stand': [0.05, BENCH_Y, -0.05], flask: [0.05, BENCH_Y + 0.02, -0.05], tile: [0.05, BENCH_Y + 0.012, -0.05], funnel: [0.38, BENCH_Y, 0.04], pipette: [0.27, BENCH_Y + 0.016, 0.12], bunsen: [0.5, BENCH_Y, -0.05], thermometer: [0.36, BENCH_Y, -0.1],
 }
 const ML_PER_TICK = 0.15
 const SHORT: Record<string, string> = { kmno4: 'KMnO₄', std: 'Standard', h2so4: 'H₂SO₄', water: 'Water' }
@@ -162,7 +162,7 @@ export function TitrationLab({ kind, onExit }: { kind: TitrationKind; onExit: ()
     <>
       <LabFrame title={kind === 'FAS' ? 'Titration: KMnO₄ against FAS' : 'Titration: KMnO₄ against oxalic acid'} subtitle="Estimate the molarity of KMnO₄" leftTitle="Chemicals" rightTitle="Apparatus"
         leftItems={CHEM(kind)} rightItems={APP(kind)} placed={new Set(st.placed)} onPick={pick} scene={scene} overlay={overlay} hint={hint} toast={toast}
-        view={0.66} onRecord={() => setBook(true)} onMarks={() => { setBook(false); setMarks(true) }} onExit={onExit} />
+        view={0.76} lookY={1.08} onRecord={() => setBook(true)} onMarks={() => { setBook(false); setMarks(true) }} onExit={onExit} />
       {book && <TitrationBook rec={rec} setRec={setRec} kind={kind} onClose={() => setBook(false)} />}
       {marks && <MarksPanel bestId={kind === 'FAS' ? 'C1' : 'C2'} sheet={sheet} title="Marks: titration (10)" onClose={() => setMarks(false)} />}
     </>

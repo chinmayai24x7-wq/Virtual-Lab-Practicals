@@ -13,7 +13,7 @@ const webglOk = (() => { try { const c = document.createElement('canvas'); retur
 export type FrameProps = {
   title: string; subtitle: string; leftTitle: string; rightTitle: string; leftItems: DrawerItem[]; rightItems: DrawerItem[]
   placed: ReadonlySet<string>; onPick: (id: string, side: 'left' | 'right') => void
-  scene: ReactNode; view?: number; overlay?: ReactNode; hint?: string; toast?: string | null
+  scene: ReactNode; view?: number; tilt?: number; lookY?: number; overlay?: ReactNode; hint?: string; toast?: string | null
   onRecord: () => void; onMarks: () => void; onExit: () => void
 }
 export function LabFrame(p: FrameProps) {
@@ -39,7 +39,7 @@ export function LabFrame(p: FrameProps) {
       <main className="stage">
         {webglOk ? (
           <Canvas dpr={classic ? [1, 1.5] : [1, 2]} camera={{ fov: 42, position: [0, 1.5, 2.15] }} gl={{ antialias: true }}>
-            <Room /><CameraRig halfWidth={p.view} />{p.scene}<Hands />
+            <Room /><CameraRig halfWidth={p.view} tilt={p.tilt} lookY={p.lookY} />{p.scene}<Hands />
           </Canvas>
         ) : (<div className="nowebgl"><div><h2>3D view is not available</h2><p>This browser cannot start WebGL. Try Chrome, Edge or Safari with hardware acceleration turned on.</p></div></div>)}
         <Drawer side="left" title={p.leftTitle} items={p.leftItems} placed={p.placed} onPick={id => p.onPick(id, 'left')} />
