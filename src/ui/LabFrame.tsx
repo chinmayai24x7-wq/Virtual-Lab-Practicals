@@ -2,7 +2,8 @@ import { Canvas } from '@react-three/fiber'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Room, CameraRig } from '../scene/Room'
 import { Hands } from '../scene/Hands'
-import { useClassic } from '../scene/look'
+import { LITE, useClassic } from '../scene/look'
+import { useDeclutter } from './declutter'
 import { Drawer, type DrawerItem } from './Drawer'
 import { formatClock, remainingMs } from '../core/clock'
 import { useLab } from '../core/store'
@@ -23,6 +24,7 @@ export function LabFrame(p: FrameProps) {
   const [done, setDone] = useBench(`vlab.done.${experimentId}.${attemptSeed}`, false)
   const [asking, setAsking] = useState(false)
   const classic = useClassic()
+  useDeclutter()
   const [now, setNow] = useState(Date.now())
   useEffect(() => { if (mode !== 'exam') return; const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t) }, [mode])
   const rem = startedAt ? remainingMs(startedAt, now) : 0
@@ -42,7 +44,7 @@ export function LabFrame(p: FrameProps) {
       {coaching && experimentId && <Coach step={coaching} experimentId={experimentId} />}
       <main className="stage">
         {webglOk ? (
-          <Canvas dpr={classic ? [1, 1.5] : [1, 2]} camera={{ fov: 42, position: [0, 1.5, 2.15] }} gl={{ antialias: true }}>
+          <Canvas dpr={classic ? [1, 1.5] : LITE ? [1, 1.25] : [1, 2]} camera={{ fov: 42, position: [0, 1.5, 2.15] }} gl={{ antialias: true }}>
             <Room /><CameraRig halfWidth={p.view} tilt={p.tilt} lookY={p.lookY} />{p.scene}<Hands />
           </Canvas>
         ) : (<div className="nowebgl"><div><h2>3D view is not available</h2><p>This browser cannot start WebGL. Try Chrome, Edge or Safari with hardware acceleration turned on.</p></div></div>)}

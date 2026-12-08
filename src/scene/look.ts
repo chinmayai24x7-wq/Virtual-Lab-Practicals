@@ -8,3 +8,6 @@ export const useLook = create<{ look: Look; setLook(l: Look): void }>(set => ({
   setLook: look => { try { localStorage.setItem(KEY, look) } catch { /* private mode */ } set({ look }) },
 }))
 export const useClassic = () => useLook(s => s.look === 'classic')
+
+/** Phones and low-memory devices draw fewer pixels and cheaper shadows; the full settings can get the tab killed there. */
+export const LITE = typeof window !== 'undefined' && (!!window.matchMedia?.('(pointer: coarse)').matches || ((navigator as { deviceMemory?: number }).deviceMemory ?? 8) <= 4)

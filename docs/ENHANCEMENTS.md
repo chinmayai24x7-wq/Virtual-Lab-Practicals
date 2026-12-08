@@ -16,7 +16,12 @@
 - Replaces the old hint card: next step, why, mistake warnings and viva questions.
 - The viva answers in `src/guide/viva.ts` still need checking against the textbook.
 
+## Phones
+- Lighter graphics settings switch on for touch or low-memory devices (`LITE` in `src/scene/look.ts`).
+- Name tags move apart instead of overlapping (`src/ui/declutter.ts`, both looks).
+
 ## Checked
-- Type check, 302 tests, production build.
-- All 16 experiments follow the guide up to the Record step in desktop Chrome (1280x800).
-- Phone size was checked in desktop Chrome at 390x844, not on a real phone. Safari and Firefox untested.
+- Type check, 304 tests, production build.
+- All 16 experiments follow the guide up to the Record step in desktop Chrome and on a Galaxy A07 (Chrome).
+- On the A07, graphics memory is about 300 MB (the original uses about 230 MB).
+- Safari, Firefox and iPhone untested.

@@ -4,6 +4,7 @@ import { useEffect, useMemo } from 'react'
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { makeRng } from '../../core/rng'
+import { LITE } from '../look'
 
 export const BENCH_Y = 0.93
 export const LOOK_Y = 1.1
@@ -82,7 +83,7 @@ export function Room() {
       {/* bench */}
       <mesh position={[0, BENCH_Y - 0.03, 0.05]}><boxGeometry args={[3.6, 0.06, 1.15]} /><meshStandardMaterial map={woodMap} roughness={0.5} /></mesh>
       <mesh position={[0, 0.43, 0.03]}><boxGeometry args={[3.5, 0.88, 1.03]} /><meshStandardMaterial color="#73553A" roughness={0.85} /></mesh>
-      <ContactShadows position={[0, BENCH_Y + 0.001, 0.02]} scale={[2.6, 1.1]} resolution={1024} blur={1.8} far={0.35} opacity={0.5} color="#3a2410" />
+      <ContactShadows position={[0, BENCH_Y + 0.001, 0.02]} scale={[2.6, 1.1]} resolution={LITE ? 256 : 1024} blur={1.8} far={0.35} opacity={0.5} color="#3a2410" />
     </group>
   )
 }

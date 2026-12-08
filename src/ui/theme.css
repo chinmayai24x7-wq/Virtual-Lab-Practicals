@@ -106,3 +106,17 @@ table.rec{border-collapse:collapse;width:100%;font-size:13px}.rec th,.rec td{bor
   .drawer:not(.closed) { z-index: 7; }
   .drawer.closed { z-index: 8; }
 }
+
+/* Messages never swallow taps; on phones they sit low, clear of the action buttons. */
+.toast { pointer-events: none; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) { .toast { top: auto; bottom: 52px; width: max-content; text-align: center; } }
+
+/* Phones: the experiment name gets its own full line, and bench tags are smaller. */
+@media (max-width: 760px) {
+  .topbar { flex-wrap: wrap; justify-content: flex-end; }
+  .topbar h1 { order: 1; flex-basis: 100%; white-space: normal; font-size: 13px; line-height: 1.3; }
+  .topbar > .btn:first-child { margin-right: auto; }
+  .tag3d { font-size: 9px; padding: 1px 4px; }
+}
+/* The whole zoomed burette, meniscus included, has to fit without scrolling. */
+@media (max-width: 760px) { .readout svg[aria-label^="Burette"] { max-height: 24vh; } }
