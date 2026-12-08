@@ -1,0 +1,16 @@
+// Pointer smoke test: pick up the 250 mL beaker, carry it, drop it; open the burette stopcock by click.
+import puppeteer from 'puppeteer-core'
+const browser = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new', protocolTimeout: 600000, args: ['--no-sandbox', '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'] })
+const page = await browser.newPage(); await page.setViewport({ width: 800, height: 450 })
+page.on('pageerror', e => console.log('[pageerror]', e.message.slice(0, 300)))
+await page.goto('http://localhost:5199/src/bench/dev.html?demo=chem&q=low', { waitUntil: 'load' }); await page.waitForFunction('window.__ready === true', { timeout: 60000 }); await new Promise(r => setTimeout(r, 3000))
+const proj = (cat, dy = 0.04, dx = 0) => page.evaluate((cat, dy, dx) => { const { camera } = window.__three; const { useBench, rt } = window.__bench; const it = useBench.getState().items.find(i => i.catalogId === cat); const p = rt.xf.get(it.uid).pos; const v = camera.position.constructor ? new camera.position.constructor(p[0] + dx, p[1] + dy, p[2]) : null; v.project(camera); const r = document.querySelector('canvas').getBoundingClientRect(); return { uid: it.uid, x: ((v.x + 1) / 2) * r.width + r.left, y: ((1 - v.y) / 2) * r.height + r.top } }, cat, dy, dx)
+const b = await proj('beaker-250'); console.log('beaker at', b)
+await page.mouse.move(b.x, b.y); await page.mouse.down(); await page.mouse.up(); await new Promise(r => setTimeout(r, 1500))
+console.log('held after click:', await page.evaluate(() => window.__bench.ui.held?.uid))
+await page.mouse.move(b.x + 60, b.y + 10, { steps: 4 }); await new Promise(r => setTimeout(r, 4000))
+const moved = await page.evaluate(uid => window.__bench.rt.xf.get(uid).pos, b.uid); console.log('pos while carried', moved.map(n => +n.toFixed(3)))
+await page.mouse.down(); await page.mouse.up(); await new Promise(r => setTimeout(r, 3500))
+console.log('held after 2nd click:', await page.evaluate(() => window.__bench.ui.held?.uid), 'journal:', JSON.stringify(await page.evaluate(() => window.__bench.useBench.getState().journal.slice(-2))))
+const bu = await proj('burette-50', 0.245, 0.03); await page.mouse.click(bu.x, bu.y); await new Promise(r => setTimeout(r, 1500)); console.log('stopcock open after click:', await page.evaluate(uid => window.__bench.rt.d(uid).open, bu.uid))
+await browser.close()

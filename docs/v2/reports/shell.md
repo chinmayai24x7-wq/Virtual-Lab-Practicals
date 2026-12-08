@@ -1,0 +1,31 @@
+# Shell report
+- Desktop 1280x720 and mobile 390x844 screenshots saved under docs/v2/shots.
+- App shell uses the Instrument-grade porcelain/blue/copper visual system.
+- The home hero leads with the real lab subject, with three explicit entry doors.
+- Exam readiness cards use best marks and practice time with goal-gradient tracks.
+- Resume card reopens the active bench route and preserves bench Zustand state.
+- Free chemistry and physics routes remain clue-free during work.
+- "Explain my bench" is opt-in for free mode and disabled in exam mode.
+- Notebook combines an observation table and neutral journal of actions.
+- Discoveries persist to localStorage and lock undiscovered sensory cards.
+- Exam submit opens a calm debrief with a marked action replay.
+- Quality, sound, motion and text settings persist locally.
+- First-run onboarding teaches pick up, pour and wire controls in three skippable steps.
+- Keyboard path includes visible focus, N notebook, ? shortcuts and Escape close.
+- App and panels work at 390x844 and 1280x720; mobile shelf becomes a bottom tray.
+- Glass is static-chrome only; low/medium and reduced-transparency use solid porcelain.
+- Dark mode applies to shell chrome automatically.
+- Initial JS gzip is 81.1 KB, below the 900 KB check.
+- Bundle size check script: npm run size-check.
+- Known limit: Workbench remains a placeholder until src/labs/Workbench.tsx exists.
+- Known limit: debrief scheme rendering depends on world examRecord/getExamContext truth.
+- Known limit: screenshot pass used the placeholder bench, not final world realism.
+
+## Wiring
+- Replaced the shell placeholder with lazy `Workbench` and real bench props.
+- Shelf controls now spawn through `useBench.getState().spawn(CATALOG)`.
+- "Explain my bench" reads all runtime vessels through `rt.chem.explain()`; the separate limits sheet uses `NOT_MODELLED`.
+- Discoveries now merge live `useBench().phenomena`; debrief uses `getExamContext()` and v1 titration, salt, and physics graders.
+- Removed first-paint onboarding from home and open it only after entering a bench.
+- Removed door sequence markers and replaced abstract hero circles with a subject-specific bench apparatus illustration.
+- Readiness cards display full experiment names, including "Titration: KMnO4 vs FAS".

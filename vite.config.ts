@@ -5,6 +5,11 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
   base: './',
+  build: {
+    // Lightning CSS currently chokes on the generated @fontsource CSS on Windows.
+    // Keep production builds deterministic without Lightning CSS parsing font CSS.
+    cssMinify: false,
+  },
   plugins: [
     react(),
     VitePWA({
