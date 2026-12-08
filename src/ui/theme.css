@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chip:hover:not(:disabled){background:var(--glove);color:#fff;border-color:var(--glove)}.chip:disabled{opacity:.4;cursor:not-allowed}
 .hint{left:240px;top:10px;padding:8px 14px;font-size:13px;width:min(360px,calc(50% - 250px));text-align:left;line-height:1.4}
 .log{left:240px;right:240px;top:10px;display:none}
-.readout{padding:10px;width:300px}
+.readout{padding:10px;width:300px;max-height:calc(100% - 90px);overflow:auto}
 .readout h3{font-size:12px;font-weight:600;margin:0 0 6px}
 .tag3d{font:600 11px var(--ui);color:var(--ink);background:rgba(251,252,250,.92);border:1px solid var(--line);padding:2px 6px;border-radius:6px;white-space:nowrap}
 .toast{position:absolute;left:50%;top:56px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;z-index:8;max-width:80%}
@@ -80,10 +80,12 @@ table.rec{border-collapse:collapse;width:100%;font-size:13px}.rec th,.rec td{bor
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-.cover { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(31, 42, 77, 0.35); }
+.cover { position: absolute; inset: 0; z-index: 15; display: grid; place-items: center; background: rgba(31, 42, 77, 0.35); }
 .cover .card2 { position: static; padding: 16px 20px; max-width: min(340px, 90%); text-align: center; font-size: 14px; }
 
-.coach { left: 240px; top: 10px; width: min(340px, calc(50% - 250px)); min-width: 250px; padding: 8px 12px 10px; font-size: 13px; z-index: 6; }
+.app { position: relative; }
+.stage { overflow: hidden; }
+.coach { left: 240px; top: 58px; width: min(340px, calc(50% - 250px)); min-width: 250px; padding: 8px 12px 10px; font-size: 13px; z-index: 6; }
 .coach header { display: flex; align-items: center; gap: 4px; }
 .coach header b { flex: 1; }
 .coach p { margin: 6px 0 0; line-height: 1.4; }
@@ -94,3 +96,13 @@ table.rec{border-collapse:collapse;width:100%;font-size:13px}.rec th,.rec td{bor
 .app button.next-up { outline: 3px solid #E0568C; outline-offset: 1px; }
 @media (prefers-reduced-motion: no-preference) { .app button.next-up { animation: nextUp 1.4s ease-in-out infinite; } }
 @keyframes nextUp { 50% { outline-color: rgba(224, 86, 140, 0.25); } }
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .coach { position: static; width: auto; min-width: 0; border-radius: 0; border-width: 0 0 1px; box-shadow: none; padding: 4px 12px 8px; max-height: 24vh; overflow: auto; }
+  .topbar { gap: 6px; padding: 6px 8px; }
+  .stage:has(.drawer:not(.closed)) .drawer.closed { transform: none !important; background: transparent; border-color: transparent; box-shadow: none; pointer-events: none; }
+  .stage:has(.drawer:not(.closed)) .drawer.closed > h2, .stage:has(.drawer:not(.closed)) .drawer.closed > .list { visibility: hidden; }
+  .drawer .pull { pointer-events: auto; }
+  .drawer:not(.closed) { z-index: 7; }
+  .drawer.closed { z-index: 8; }
+}

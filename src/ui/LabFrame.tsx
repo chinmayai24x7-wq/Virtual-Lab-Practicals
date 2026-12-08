@@ -39,15 +39,16 @@ export function LabFrame(p: FrameProps) {
         <button className="btn" onClick={p.onRecord} disabled={locked}>Record</button>
         {exam && !done ? <button className="btn primary" onClick={() => setAsking(true)}>Submit exam</button> : <button className="btn primary" onClick={p.onMarks}>Check marks</button>}
       </header>
+      {coaching && experimentId && <Coach step={coaching} experimentId={experimentId} />}
       <main className="stage">
         {webglOk ? (
           <Canvas dpr={classic ? [1, 1.5] : [1, 2]} camera={{ fov: 42, position: [0, 1.5, 2.15] }} gl={{ antialias: true }}>
             <Room /><CameraRig halfWidth={p.view} tilt={p.tilt} lookY={p.lookY} />{p.scene}<Hands />
           </Canvas>
         ) : (<div className="nowebgl"><div><h2>3D view is not available</h2><p>This browser cannot start WebGL. Try Chrome, Edge or Safari with hardware acceleration turned on.</p></div></div>)}
-        <Drawer side="left" title={p.leftTitle} items={p.leftItems} placed={p.placed} next={coaching?.item} onPick={id => p.onPick(id, 'left')} />
-        <Drawer side="right" title={p.rightTitle} items={p.rightItems} placed={p.placed} next={coaching?.item} onPick={id => p.onPick(id, 'right')} />
-        {coaching && experimentId && <Coach step={coaching} experimentId={experimentId} />}
+        <Drawer side="left" title={p.leftTitle} items={p.leftItems} placed={p.placed} next={coaching?.item} guided={!!coaching} onPick={id => p.onPick(id, 'left')} />
+        <Drawer side="right" title={p.rightTitle} items={p.rightItems} placed={p.placed} next={coaching?.item} guided={!!coaching} onPick={id => p.onPick(id, 'right')} />
+        
         {p.overlay}
         {asking && <div className="cover" role="alertdialog" aria-label="Submit exam"><div className="panel card2"><p><b>Submit your exam?</b></p><p>You will see your marks. After that you cannot change the record or the bench.</p><button className="btn" onClick={() => setAsking(false)}>Keep working</button> <button className="btn primary" onClick={submit}>Submit</button></div></div>}
         {locked && <div className="cover"><div className="panel card2"><p><b>{rem === 0 ? 'Time is up' : 'Exam submitted'}</b></p><p>This attempt is closed.</p><button className="btn" onClick={p.onExit}>Home</button> <button className="btn primary" onClick={p.onMarks}>View marks</button></div></div>}

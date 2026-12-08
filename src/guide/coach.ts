@@ -18,7 +18,7 @@ export type Step = {
 }
 
 // ---------------- titration ----------------
-export type TitrationState = { placed: string[]; rinsedB: boolean; filled: boolean; funnelOn: boolean; airGap: boolean; pipRinsed: boolean; fas: boolean; acid: boolean; temp: number; r0: number; r: number; trial: number }
+export type TitrationState = { placed: string[]; rinsedB: boolean; filled: boolean; funnelOn: boolean; airGap: boolean; pipRinsed: boolean; fas: boolean; acid: boolean; temp: number; r0: number; r: number; trial: number; reading?: boolean }
 
 const TITRATION_ITEMS: [string, string][] = [
   ['burette-stand', 'KMnO₄ goes in the burette: it is the solution you are measuring.'], ['funnel', 'Fill through a funnel so nothing spills down the outside.'],
@@ -42,7 +42,7 @@ export function titrationStep(truth: TitrationTruth, st: TitrationState, rec: Ti
   const written = rec.readings.filter(x => parseNumber(x.initial) !== null && parseNumber(x.final) !== null).length
   if (end === 'deep' && written <= st.trial) return { text: 'Too far: the pink is deep, so you passed the end point. Start the next trial and slow down near the end.', why: 'The end point is the first pale pink that stays.', action: 'Next trial', warn: true }
   if (end === 'permanent' || end === 'deep') {
-    if (written <= st.trial) return { text: 'End point. Read the burette and write the initial and final readings in your Record.', why: 'A pale pink that stays for about 30 seconds means the reaction is complete.', action: written ? 'Record' : 'Read burette' }
+    if (written <= st.trial) return { text: 'End point. Read the burette and write the initial and final readings in your Record.', why: 'A pale pink that stays for about 30 seconds means the reaction is complete.', action: written || st.reading ? 'Record' : 'Read burette' }
     if (written < 2) return { text: 'Do another trial.', why: 'You need two readings within 0.1 mL of each other.', action: 'Next trial' }
     const done = rec.concordant && rec.formula && rec.substitution && rec.molarity && rec.unit
     return done ? { text: 'All written. Check your marks.', why: 'The marks sheet says what each point was for.', action: 'Check marks' }
