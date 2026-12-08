@@ -13,6 +13,7 @@ import { BuretteStand, Flask, Bottle, Pipette, Tile, Beaker, Bunsen, Thermometer
 import { BENCH_Y } from '../scene/Room'
 import { useClassic } from '../scene/look'
 import { useBench } from '../ui/useBench'
+import { titrationStep } from '../guide/coach'
 import { useHands } from '../scene/handsStore'
 import type { DrawerItem } from '../ui/Drawer'
 import type { V3 } from '../scene/handsRig'
@@ -117,7 +118,6 @@ export function TitrationLab({ kind, onExit }: { kind: TitrationKind; onExit: ()
   const heatStop = () => { if (heatRef.current) { clearInterval(heatRef.current); heatRef.current = null; log('flask.heated', { tempC: Math.round(st.temp) }) } }
 
   const sheet = useMemo(() => gradeTitration(rec, truth, logRef.current), [rec, truth, marks])
-  const hint = !st.placed.length ? 'Choose the burette, funnel, pipette, flask and tile, and the solutions, from the two drawers.' : !st.rinsedB ? 'Rinse the burette with KMnO₄, then fill it above the zero mark.' : !st.filled ? 'Fill the burette through the funnel.' : st.funnelOn ? 'Remove the funnel, then run solution through the nozzle to remove the air gap.' : st.airGap ? 'Remove the air gap from the burette nozzle.' : !st.pipRinsed ? 'Rinse the pipette with the standard solution.' : !st.fas ? 'Pipette exactly 10 mL of the standard solution into the flask.' : !st.acid ? 'Add half a test tube of 1 M H₂SO₄.' : kind === 'OXALIC' && st.temp < 50 ? 'Heat the flask to 50–60 °C, then titrate while hot.' : 'Titrate until one drop gives a light permanent pink. Read the burette before and after.'
   const hotOk = kind !== 'OXALIC' || (st.temp >= 50 && st.temp <= 62)
   const [wx, , wz] = SLOT['burette-stand']
 
@@ -161,7 +161,7 @@ export function TitrationLab({ kind, onExit }: { kind: TitrationKind; onExit: ()
   return (
     <>
       <LabFrame title={kind === 'FAS' ? 'Titration: KMnO₄ against FAS' : 'Titration: KMnO₄ against oxalic acid'} subtitle="Estimate the molarity of KMnO₄" leftTitle="Chemicals" rightTitle="Apparatus"
-        leftItems={CHEM(kind)} rightItems={APP(kind)} placed={new Set(st.placed)} onPick={pick} scene={scene} overlay={overlay} hint={hint} toast={toast}
+        leftItems={CHEM(kind)} rightItems={APP(kind)} placed={new Set(st.placed)} onPick={pick} scene={scene} overlay={overlay} guide={titrationStep(truth, st, rec)} toast={toast}
         view={0.76} lookY={1.08} onRecord={() => setBook(true)} onMarks={() => { setBook(false); setMarks(true) }} onExit={onExit} />
       {book && <TitrationBook rec={rec} setRec={setRec} kind={kind} onClose={() => setBook(false)} />}
       {marks && <MarksPanel bestId={kind === 'FAS' ? 'C1' : 'C2'} sheet={sheet} title="Marks: titration (10)" onClose={() => setMarks(false)} />}

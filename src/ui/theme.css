@@ -82,3 +82,15 @@ table.rec{border-collapse:collapse;width:100%;font-size:13px}.rec th,.rec td{bor
 
 .cover { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(31, 42, 77, 0.35); }
 .cover .card2 { position: static; padding: 16px 20px; max-width: min(340px, 90%); text-align: center; font-size: 14px; }
+
+.coach { left: 240px; top: 10px; width: min(340px, calc(50% - 250px)); min-width: 250px; padding: 8px 12px 10px; font-size: 13px; z-index: 6; }
+.coach header { display: flex; align-items: center; gap: 4px; }
+.coach header b { flex: 1; }
+.coach p { margin: 6px 0 0; line-height: 1.4; }
+.coach .why { color: #46506E; }
+.coach .chip { margin: 8px 6px 0 0; }
+.coach.warn { border-color: #C0392B; background: #FFF3F0; }
+.coach .link { background: none; border: 0; color: #2563A8; font: inherit; font-weight: 600; padding: 6px; cursor: pointer; }
+.app button.next-up { outline: 3px solid #E0568C; outline-offset: 1px; }
+@media (prefers-reduced-motion: no-preference) { .app button.next-up { animation: nextUp 1.4s ease-in-out infinite; } }
+@keyframes nextUp { 50% { outline-color: rgba(224, 86, 140, 0.25); } }

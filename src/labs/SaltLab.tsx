@@ -13,6 +13,7 @@ import { BENCH_Y } from '../scene/Room'
 import { useBench } from '../ui/useBench'
 import { useClassic } from '../scene/look'
 import { SaltScene, saltSlots } from '../scene/enhanced/salt'
+import { saltStep } from '../guide/coach'
 import { useHands } from '../scene/handsStore'
 import type { DrawerItem } from '../ui/Drawer'
 import type { V3 } from '../scene/handsRig'
@@ -124,11 +125,10 @@ export function SaltLab({ onExit }: { onExit: () => void }) {
       </div>
     </>
   )
-  const hint = 'Place the salt, a test tube and the reagents a test needs. Test acid radical groups I → II → III, then basic radical groups 0 → VI, and write each observation in your record.'
   return (
     <>
       <LabFrame title="Salt analysis" subtitle="Find one acid radical and one basic radical" leftTitle="Chemicals" rightTitle="Apparatus" leftItems={CHEM} rightItems={APP} placed={new Set(placed)} onPick={pick}
-        view={0.8} tilt={0.5} scene={scene} overlay={overlay} hint={hint} toast={toast} onRecord={() => setBook(true)} onMarks={() => { setBook(false); setMarks(true) }} onExit={onExit} />
+        view={0.8} tilt={0.5} scene={scene} overlay={overlay} guide={saltStep(salt, [...ANION, ...CATION], placed, logRef.current, rec)} toast={toast} onRecord={() => setBook(true)} onMarks={() => { setBook(false); setMarks(true) }} onExit={onExit} />
       {book && <SaltBook rec={rec} setRec={setRec} log={logLines} onClose={() => setBook(false)} />}
       {marks && <MarksPanel bestId="C3" sheet={sheet} title="Marks: salt analysis (10)" onClose={() => setMarks(false)} />}
     </>

@@ -10,6 +10,7 @@ import type { PhysExperiment, PhysRecord } from '../physics/types'
 import { Block } from '../scene/models'
 import { BENCH_Y } from '../scene/Room'
 import { useBench } from '../ui/useBench'
+import { physicsStep } from '../guide/coach'
 import { useHands } from '../scene/handsStore'
 import { useRig, Rig } from './rigs'
 
@@ -58,7 +59,8 @@ export function PhysicsLab({ exp, onExit }: { exp: PhysExperiment; onExit: () =>
   const thS = exp.id === 'P3' ? (E * S) / ((R * (Rg + S) + Rg * S) * k) : 0
 
   const blocks = placed.filter(id => !rig.custom.includes(id))
-  const hint = !placed.length ? 'Pick the items this experiment needs from the two drawers. Consumables are on the left, instruments on the right.' : !ready ? `Still to place: ${missing.map(lbl).join(', ')}.` : `Set the ${exp.setting.label} with the arrows, press Take reading, read the instruments and enter the values in your record table.`
+  const taken = new Set(logRef.current.all().filter(e => e.kind === 'reading.taken').map(e => e.data?.idx as number))
+  const guide = physicsStep(exp, truth, { placed, idx, taken, rec })
   const scene = (
     <group>
       <Rig exp={exp} placed={new Set(placed)} setting={setting} truth={truth} measured={measured} idx={idx} extra={S} />
@@ -73,7 +75,7 @@ export function PhysicsLab({ exp, onExit }: { exp: PhysExperiment; onExit: () =>
           <button className="chip" onClick={() => step(1)} disabled={idx === exp.setting.values.length - 1} aria-label="Next setting">▶</button></div>
         <button className="chip" onClick={read}>{panel ? 'Hide readings' : 'Take reading'}</button>
       </div>
-      {given.length > 0 && <div className="panel" style={{ left: 240, top: 100, padding: '8px 12px', fontSize: 13, width: 'min(300px, calc(50% - 250px))' }}><b>Given</b>{given.map(g => <div key={g.label}>{g.label}: <span className="mono">{g.value}</span></div>)}</div>}
+      {given.length > 0 && <div className="panel given" style={{ left: 240, top: 150, padding: '8px 12px', fontSize: 13, width: 'min(300px, calc(50% - 250px))' }}><b>Given</b>{given.map(g => <div key={g.label}>{g.label}: <span className="mono">{g.value}</span></div>)}</div>}
       {panel && (
         <div className="panel readout" style={{ right: 240, top: 10, width: exp.id === 'P7' ? 560 : 320, maxHeight: 'calc(100% - 90px)', overflow: 'auto' }}>
           <h3>Instruments. Read the scales and write the values in your table.</h3>
@@ -90,7 +92,7 @@ export function PhysicsLab({ exp, onExit }: { exp: PhysExperiment; onExit: () =>
   return (
     <>
       <LabFrame title={exp.title} subtitle={exp.id} leftTitle="Items" rightTitle="Instruments" leftItems={exp.leftItems} rightItems={exp.rightItems} placed={new Set(placed)} onPick={pick}
-        view={rig.view} tilt={rig.tilt} lookY={rig.lookY} scene={scene} overlay={overlay} hint={hint} toast={toast} onRecord={() => setBook(true)} onMarks={() => { setBook(false); setMarks(true) }} onExit={onExit} />
+        view={rig.view} tilt={rig.tilt} lookY={rig.lookY} scene={scene} overlay={overlay} guide={guide} toast={toast} onRecord={() => setBook(true)} onMarks={() => { setBook(false); setMarks(true) }} onExit={onExit} />
       {book && <PhysBook exp={exp} rec={rec} setRec={setRec} truthGiven={given} onClose={() => setBook(false)} />}
       {marks && <MarksPanel bestId={exp.id} sheet={sheet} title={`Marks: ${exp.title} (20)`} onClose={() => setMarks(false)} />}
     </>
