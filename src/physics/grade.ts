@@ -6,12 +6,22 @@ import type { PhysExperiment, PhysRecord, Truth } from './types'
 
 const norm = normText
 
+/** Accepted ways of writing each unit, after normText. */
+const UNITS: Record<string, string[]> = {
+  'Ω m': ['ωm', 'ω-m', 'ωmetre', 'ωmeter', 'ω-metre', 'ω-meter'],
+  'Ω/m': ['ω/m', 'ωm-1', 'ω/metre', 'ω/meter', 'ωpermetre', 'ωpermeter'],
+  'Ω': ['ω'], 'm': ['m', 'metre', 'metres', 'meter', 'meters'], 'V': ['v', 'volt', 'volts'], 'Hz': ['hz', 's-1', '/s'], '°': ['°', '°s'],
+  'A/div': ['a/div', 'adiv-1', 'a/division', 'aperdiv', 'aperdivision'],
+  '': ['', '-', 'nounit', 'none', 'nil', 'unitless'],
+}
+
 /** Fixed rubric: 2,2,2,2,3,4,3,2 (KSEAB physics practical scheme). */
 export function gradePhysics(exp: PhysExperiment, rec: PhysRecord, truth: Truth, log: EventLog): MarkSheet {
   // 1 principle (2)
   const p = norm(rec.principle); const hit = exp.principleKeywords.filter(g => g.some(k => p.includes(norm(k)))).length
   const need = Math.max(1, Math.ceil(exp.principleKeywords.length / 2))
-  const pr = hit >= need ? 2 : hit >= 1 ? 1 : 0
+  const sentence = rec.principle.trim().split(/\s+/).length >= 10
+  const pr = hit >= need && sentence ? 2 : hit >= 1 ? 1 : 0
   // 2 formula + terms (2)
   const f = norm(rec.formula); const fOk = exp.formulaTokens.every(t => f.includes(norm(t)))
   const termsOk = /where|here|is the|are the|denotes|represents|stands for/i.test(rec.formula) && rec.formula.length > exp.formulas[0].expr.length + 8
@@ -34,6 +44,8 @@ export function gradePhysics(exp: PhysExperiment, rec: PhysRecord, truth: Truth,
     if (exp.readingValue) { if (Math.abs(exp.readingValue(r) - exp.readingValue({ ...ideal, ...(set ? { [set.key]: r[set.key] } : {}) })) <= (exp.readingAbs ?? 0.01)) good++; continue }
     if (meas.every(c => ideal[c.key] === undefined || Math.abs(r[c.key] - ideal[c.key]) <= Math.max(Math.abs(ideal[c.key]) * exp.readingTolerance, 1e-9))) good++
   }
+  const taken = new Set(log.all().filter(e => e.kind === 'reading.taken').map(e => e.data?.idx)).size
+  good = Math.min(good, taken)
   const rd = Math.round(Math.min(1, good / exp.minRows) * 4 * 100) / 100
   // 7 calculation (3)
   const refVal = parsed.length >= 2 ? exp.reference(parsed, truth) : null
@@ -42,24 +54,24 @@ export function gradePhysics(exp: PhysExperiment, rec: PhysRecord, truth: Truth,
   const calcAgree = refVal !== null && sv !== null && Math.abs(sv - refVal) <= Math.abs(refVal) * (exp.calcTolerance ?? 0.03) + 1e-12
   const calc = (calcHas ? 1 : 0) + (calcAgree ? 2 : 0)
   // 8 result (2)
-  const ans = exp.answer(truth); const accOk = sv !== null && Math.abs(sv - ans) <= Math.abs(ans) * exp.answerTolerance
-  const unitLetters = [...new Set(norm(exp.answerUnit).match(/[a-zω°µ]/g) ?? [])]
-  const unitOk = unitLetters.length === 0 || unitLetters.every(ch => norm(rec.resultUnit).includes(ch))
+  const ans = exp.answer(truth); const accOk = taken > 0 && sv !== null && Math.abs(sv - ans) <= Math.abs(ans) * exp.answerTolerance
+  const unitOk = (UNITS[exp.answerUnit] ?? [norm(exp.answerUnit)]).includes(norm(rec.resultUnit))
   return makeSheet([
     row('principle', 'Principle', 2, pr, pr === 2 ? 'Principle stated' : pr === 1 ? 'Principle partly stated' : 'Principle missing'),
     row('formula', 'Formula and terms', 2, (fOk ? 1 : 0) + (fOk && termsOk ? 1 : 0), fOk ? (termsOk ? 'Formula with terms' : 'Formula given; explain each term') : `Formula should contain: ${exp.formulas[0].expr}`),
     row('diagram', 'Diagram with labels', 2, Math.min(2, labelled), `${labelled} labelled part(s) matched; label at least 2 of: ${exp.diagramParts.slice(0, 4).join(', ')}`),
     row('table', 'Tabular column', 2, tbl, tbl === 2 ? 'Table headings complete' : `Headings expected: ${exp.columns.map(c => c.label).join(', ')}`),
     row('setup', 'Constructing the set-up', 3, setup, `${placed}/${exp.required.length} required items placed`),
-    row('readings', 'Performing and entering readings', 4, rd, `${good} of ${exp.minRows} needed readings are valid (${parsed.length} complete rows)`),
+    row('readings', 'Performing and entering readings', 4, rd, taken === 0 ? 'No reading was taken at the bench' : `${good} of ${exp.minRows} needed readings are valid (${parsed.length} complete rows, ${taken} taken at the bench)`),
     row('calc', 'Substitution and calculation / graph', 3, calc, refVal === null ? 'Enter at least 2 complete readings first' : calcAgree ? 'Calculation agrees with your readings' : `Your result differs from what your readings give (${refVal.toPrecision(3)})`),
-    row('result', 'Result with unit and accuracy', 2, (accOk ? 1 : 0) + (unitOk ? 1 : 0), accOk ? (unitOk ? 'Within tolerance, with unit' : `Give unit ${exp.answerUnit}`) : sv === null ? 'Result missing or not a number' : `Outside ${Math.round(exp.answerTolerance * 100)}% of the expected value`),
+    row('result', 'Result with unit and accuracy', 2, (accOk ? 1 : 0) + (unitOk ? 1 : 0), accOk ? (unitOk ? 'Within tolerance, with unit' : exp.answerUnit ? `Give unit ${exp.answerUnit}` : 'This quantity has no unit; leave the unit empty') : sv === null ? 'Result missing or not a number' : taken === 0 ? 'Take readings at the bench first' : `Outside ${Math.round(exp.answerTolerance * 100)}% of the expected value`),
   ])
 }
 
 /** Test/practice helper: what a perfect student would write. */
 export function perfectPhysRecord(exp: PhysExperiment, truth: Truth, log: EventLog): PhysRecord {
   for (const id of exp.required) log.push('item.placed', { id })
+  exp.setting.values.forEach((_, idx) => log.push('reading.taken', { idx }))
   const rows = exp.setting.values.map(sv => { const m = exp.measure(truth, sv, null); const r: Record<string, string> = {}; for (const c of exp.columns) r[c.key] = String(c.measured ? m[c.key] : sv); return r })
   const parsed = rows.map(r => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, Number(v)])))
   const val = exp.reference(parsed, truth) ?? exp.answer(truth)

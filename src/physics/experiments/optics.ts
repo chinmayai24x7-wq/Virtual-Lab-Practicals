@@ -57,7 +57,7 @@ export const P12: PhysExperiment = {
     { key: 'R', label: 'Distance MC = R (m)', unit: 'm', decimals: 3, measured: true },
   ],
   minRows: 4,
-  simulate: seed => { const r = makeRng(seed); return { lensF: round(r.range(0.14, 0.18), 3), R: round(r.range(0.28, 0.4), 3) } },
+  simulate: seed => { const r = makeRng(seed); return { lensF: round(r.range(0.18, 0.19), 3), R: round(r.range(0.24, 0.3), 3) } },
   measure: (t, _u, rng) => ({ R: read(t.R, 0.003, 3, rng) }),
   reference: rows => mean(rows.map(r => r.R)) / 2,
   answer: t => t.R / 2, answerLabel: 'Focal length f of the mirror', answerUnit: 'm', answerTolerance: 0.06, readingTolerance: 0.04,

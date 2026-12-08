@@ -5,7 +5,7 @@ import { EventLog } from '../../src/core/eventLog'
 
 const goodLog = (kind: 'FAS' | 'OXALIC' = 'FAS') => {
   const l = new EventLog()
-  for (const k of ['burette.rinse', 'pipette.rinse', 'burette.airgap.removed', 'flask.acid.added']) l.push(k)
+  for (const k of ['burette.rinse', 'pipette.rinse', 'burette.airgap.removed', 'flask.acid.added', 'titrate.add']) l.push(k)
   if (kind === 'OXALIC') l.push('flask.heated', { tempC: 55 })
   return l
 }

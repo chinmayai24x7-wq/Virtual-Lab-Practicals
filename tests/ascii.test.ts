@@ -17,7 +17,7 @@ describe('keyboard ASCII formulas earn full formula marks', () => {
   })
   it('titration formula in plain text', () => {
     const t = makeTitration('FAS', 3); const rec = { ...perfectRecord(t), formula: 'a1 M1 V1 = a2 M2 V2' }
-    const log = new EventLog(); for (const k of ['burette.rinse', 'pipette.rinse', 'burette.airgap.removed', 'flask.acid.added']) log.push(k)
+    const log = new EventLog(); for (const k of ['burette.rinse', 'pipette.rinse', 'burette.airgap.removed', 'flask.acid.added', 'titrate.add']) log.push(k)
     expect(gradeTitration(rec, t, log).total).toBe(10)
   })
 })
