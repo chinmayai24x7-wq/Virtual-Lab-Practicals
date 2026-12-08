@@ -9,8 +9,9 @@ import { makeRng } from '../core/rng'
 import { useLab } from '../core/store'
 import { makeTitration, titrationEndState, type TitrationKind } from '../chem/titration/model'
 import { gradeTitration, type TitrationRecord } from '../chem/titration/grader'
-import { BuretteStand, Flask, Bottle, Pipette, Tile, Beaker, Bunsen, Thermometer, Block } from '../scene/models'
+import { BuretteStand, Flask, Bottle, Pipette, Tile, Beaker, Bunsen, Thermometer, Funnel, Block } from '../scene/models'
 import { BENCH_Y } from '../scene/Room'
+import { useClassic } from '../scene/look'
 import { useHands } from '../scene/handsStore'
 import type { DrawerItem } from '../ui/Drawer'
 import type { V3 } from '../scene/handsRig'
@@ -26,16 +27,21 @@ const APP = (kind: TitrationKind): DrawerItem[] => [
   { id: 'flask', label: 'Conical flask', color: '#EAF4F8' }, { id: 'tile', label: 'White glazed tile', color: '#FAFAF7' },
   ...(kind === 'OXALIC' ? [{ id: 'bunsen', label: 'Bunsen burner and tripod', color: '#6CC7FF' }, { id: 'thermometer', label: 'Thermometer (0–110 °C)', color: '#D83A3A' }] : []),
 ]
-const SLOT: Record<string, V3> = {
+const CLASSIC_SLOT: Record<string, V3> = {
   kmno4: [-0.74, BENCH_Y, 0.3], std: [-0.58, BENCH_Y, 0.3], h2so4: [-0.42, BENCH_Y, 0.3], water: [-0.26, BENCH_Y, 0.3],
   'burette-stand': [0.05, BENCH_Y, -0.12], flask: [0.05, BENCH_Y + 0.012, 0.03], tile: [0.05, BENCH_Y, 0.03], funnel: [0.36, BENCH_Y, 0.32], pipette: [0.52, BENCH_Y + 0.01, 0.3], bunsen: [0.62, BENCH_Y, 0.0], thermometer: [0.45, BENCH_Y, -0.05],
 }
+const NEW_SLOT: Record<string, V3> = {
+  kmno4: [-0.52, BENCH_Y, 0.2], std: [-0.38, BENCH_Y, 0.2], h2so4: [-0.24, BENCH_Y, 0.2], water: [-0.45, BENCH_Y, 0.02],
+  'burette-stand': [0.05, BENCH_Y, -0.05], flask: [0.05, BENCH_Y + 0.02, -0.05], tile: [0.05, BENCH_Y + 0.012, -0.05], funnel: [0.3, BENCH_Y, 0.2], pipette: [0.3, BENCH_Y + 0.016, 0.33], bunsen: [0.5, BENCH_Y, -0.05], thermometer: [0.36, BENCH_Y, -0.1],
+}
 const ML_PER_TICK = 0.15
+const SHORT: Record<string, string> = { kmno4: 'KMnO₄', std: 'Standard', h2so4: 'H₂SO₄', water: 'Water' }
 
 type St = { placed: string[]; rinsedB: boolean; filled: boolean; funnelOn: boolean; airGap: boolean; r0: number; r: number; pipRinsed: boolean; fas: boolean; acid: boolean; temp: number; trial: number; reading: boolean; tapOpen: boolean }
 
 function FlaskLive({ pos, state, truth, flash, hot }: { pos: V3; state: St; truth: ReturnType<typeof makeTitration>; flash: React.MutableRefObject<number>; hot: boolean }) {
-  const colorRef = useRef(new THREE.Color('#EEF3E8')); const [col, setCol] = useState('#EEF3E8')
+  const mat = useRef<THREE.MeshStandardMaterial>(null)
   useFrame((_, dt) => {
     flash.current = Math.max(0, flash.current - dt * (hot ? 1.1 : 0.12))
     const end = titrationEndState(truth, state.r - state.r0)
@@ -47,14 +53,15 @@ function FlaskLive({ pos, state, truth, flash, hot }: { pos: V3; state: St; trut
       else if (end === 'faint') target.lerp(new THREE.Color('#F7DDE9'), 0.6)
       target.lerp(new THREE.Color('#7A1E6B'), Math.min(0.9, flash.current))
     }
-    colorRef.current.lerp(target, 0.25); const hex = '#' + colorRef.current.getHexString(); if (hex !== col) setCol(hex)
+    mat.current?.color.lerp(target, 1 - Math.exp(-dt * 12))
   })
   const level = state.fas ? (state.acid ? 0.42 : 0.28) : 0
-  return <Flask position={pos} color={col} level={level} />
+  return <Flask position={pos} color="#EEF3E8" level={level} liquidRef={mat} />
 }
 
 export function TitrationLab({ kind, onExit }: { kind: TitrationKind; onExit: () => void }) {
   const { attemptSeed } = useLab()
+  const classic = useClassic(); const SLOT = classic ? CLASSIC_SLOT : NEW_SLOT
   const truth = useMemo(() => makeTitration(kind, attemptSeed), [kind, attemptSeed])
   const logRef = useRef(EventLog.restore(`vlab.log.${kind}.${attemptSeed}`)); const flash = useRef(0)
   const [st, setSt] = useState<St>({ placed: [], rinsedB: false, filled: false, funnelOn: false, airGap: true, r0: 0, r: 0, pipRinsed: false, fas: false, acid: false, temp: 26, trial: 0, reading: false, tapOpen: false })
@@ -101,8 +108,8 @@ export function TitrationLab({ kind, onExit }: { kind: TitrationKind; onExit: ()
     setSt(s => ({ ...s, r: Math.min(50, s.r + ml) })); flash.current = Math.min(1.1, flash.current + Math.min(1, ml * 6)); log('titrate.add', { ml, cold: kind === 'OXALIC' && st.temp < 50 })
     reach('right', pt('burette-stand', 0.12), { grip: true, holdMs: 700 }); reach('left', pt('flask', 0.2), { holdMs: 700 })
   }
-  const flowStart = () => { if (flowRef.current) return; if (!(st.placed.includes('burette-stand') && st.filled && !st.funnelOn && !st.airGap && st.fas && st.acid)) { drop(ML_PER_TICK); return } drop(ML_PER_TICK); flowRef.current = setInterval(() => setSt(s => { if (s.r >= 50) return s; flash.current = Math.min(1.1, flash.current + 0.5); logRef.current.push('titrate.add', { ml: ML_PER_TICK, cold: kind === 'OXALIC' && s.temp < 50 }); return { ...s, r: Math.min(50, s.r + ML_PER_TICK) } }), 90) }
-  const flowStop = () => { if (flowRef.current) { clearInterval(flowRef.current); flowRef.current = null } }
+  const flowStart = () => { if (flowRef.current) return; if (!(st.placed.includes('burette-stand') && st.filled && !st.funnelOn && !st.airGap && st.fas && st.acid)) { drop(ML_PER_TICK); return } drop(ML_PER_TICK); upd({ tapOpen: true }); flowRef.current = setInterval(() => setSt(s => { if (s.r >= 50) return s; flash.current = Math.min(1.1, flash.current + 0.5); return { ...s, r: Math.min(50, s.r + ML_PER_TICK) } }), 90) }
+  const flowStop = () => { if (flowRef.current) { clearInterval(flowRef.current); flowRef.current = null; upd({ tapOpen: false }) } }
   const heatStart = () => { if (!need('bunsen', 'thermometer', 'flask')) return; if (!st.fas || !st.acid) return say('Pipette the solution and add H₂SO₄ before heating'); if (heatRef.current) return; reach('right', pt('flask', 0.2), { grip: true, holdMs: 800 }); heatRef.current = setInterval(() => setSt(s => ({ ...s, temp: Math.min(95, s.temp + 1.6) })), 200) }
   const heatStop = () => { if (heatRef.current) { clearInterval(heatRef.current); heatRef.current = null; log('flask.heated', { tempC: Math.round(st.temp) }) } }
 
@@ -113,13 +120,13 @@ export function TitrationLab({ kind, onExit }: { kind: TitrationKind; onExit: ()
 
   const scene = (
     <group>
-      {[...CHEM(kind)].filter(c => has(c.id)).map(c => <Bottle key={c.id} position={SLOT[c.id]} color={c.color ?? '#999'} label={c.label.replace(/^0\.1 M /, '').replace('1 M ', '').replace(' (FAS)', '')} />)}
+      {[...CHEM(kind)].filter(c => has(c.id)).map(c => <Bottle key={c.id} position={SLOT[c.id]} color={c.color ?? '#999'} label={SHORT[c.id]} />)}
       {has('tile') && <Tile position={SLOT.tile} />}
       {has('burette-stand') && <BuretteStand position={[wx, BENCH_Y, wz]} scale={0.62} fill={st.filled ? 1 - (st.r / 50) : 0} color="#B2398E" dropping={ready && st.tapOpen}>
-        {st.funnelOn && <mesh position={[0, 0.84, 0]}><coneGeometry args={[0.035, 0.05, 14, 1, true]} /><meshStandardMaterial color="#DDE5EA" side={2} /></mesh>}
+        {st.funnelOn && (classic ? <mesh position={[0, 0.84, 0]}><coneGeometry args={[0.035, 0.05, 14, 1, true]} /><meshStandardMaterial color="#DDE5EA" side={2} /></mesh> : <Funnel position={[0, 1.1, 0]} />)}
       </BuretteStand>}
       {has('flask') && <FlaskLive pos={SLOT.flask} state={st} truth={truth} flash={flash} hot={hotOk && st.temp >= 50} />}
-      {has('funnel') && !st.funnelOn && <Block position={SLOT.funnel} label="Funnel" size={[0.07, 0.06, 0.07]} />}
+      {has('funnel') && !st.funnelOn && (classic ? <Block position={SLOT.funnel} label="Funnel" size={[0.07, 0.06, 0.07]} /> : <Funnel position={SLOT.funnel} />)}
       {has('pipette') && <Pipette position={SLOT.pipette} rotation={[Math.PI / 2.4, 0, 0.2]} color={st.fas ? '#DDE7EE' : '#9CC7A0'} />}
       {has('bunsen') && <Bunsen position={SLOT.bunsen} lit={st.temp > 30 && !!heatRef.current} />}
       {has('thermometer') && <Thermometer position={SLOT.thermometer} tempC={st.temp} />}
@@ -152,7 +159,7 @@ export function TitrationLab({ kind, onExit }: { kind: TitrationKind; onExit: ()
     <>
       <LabFrame title={kind === 'FAS' ? 'Titration: KMnO₄ against FAS' : 'Titration: KMnO₄ against oxalic acid'} subtitle="Estimate the molarity of KMnO₄" leftTitle="Chemicals" rightTitle="Apparatus"
         leftItems={CHEM(kind)} rightItems={APP(kind)} placed={new Set(st.placed)} onPick={pick} scene={scene} overlay={overlay} hint={hint} toast={toast}
-        onRecord={() => setBook(true)} onMarks={() => setMarks(true)} onExit={onExit} />
+        view={0.66} onRecord={() => setBook(true)} onMarks={() => setMarks(true)} onExit={onExit} />
       {book && <TitrationBook rec={rec} setRec={setRec} kind={kind} onClose={() => setBook(false)} />}
       {marks && <MarksPanel bestId={kind === 'FAS' ? 'C1' : 'C2'} sheet={sheet} title="Marks: titration (10)" onClose={() => setMarks(false)} />}
     </>

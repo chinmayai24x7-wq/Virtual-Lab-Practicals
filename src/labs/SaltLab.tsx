@@ -64,7 +64,7 @@ const CATION: T[] = [
 ]
 const ALL = [...CHEM, ...APP]
 const SLOT: Record<string, V3> = {}
-CHEM.forEach((c, i) => { SLOT[c.id] = [-0.78 + (i % 6) * 0.15, BENCH_Y, 0.42 - Math.floor(i / 6) * 0.2] })
+CHEM.forEach((c, i) => { SLOT[c.id] = [-0.7 + (i % 6) * 0.13, BENCH_Y, 0.42 - Math.floor(i / 6) * 0.2] })
 SLOT.testtube = [0.35, BENCH_Y, 0.1]; SLOT.rack = [0.35, BENCH_Y, 0.1]; SLOT.bunsen = [0.62, BENCH_Y, 0.0]; SLOT.glassrod = [0.45, BENCH_Y + 0.01, 0.4]; SLOT.watchglass = [0.68, BENCH_Y, 0.3]; SLOT.copper = [0.2, BENCH_Y, 0.38]
 const PPT: Record<string, string> = { white: '#F8F8F4', 'gelatinous white': '#F4F4EC', 'curdy white': '#FAFAF5', 'pale yellow': '#EBE59A', yellow: '#F2D030', 'reddish-brown': '#9A4A2A', flesh: '#E7B9A4', brown: '#8A5A33', milky: '#EDEDE6' }
 const FLAME: Record<string, string> = { 'apple green': '#9BE35B', 'crimson red': '#D81F3A', 'brick red': '#E2562B' }

@@ -19,4 +19,10 @@ export function solveArm(shoulder: V3, target: V3, upper: number, fore: number, 
   return { elbow, wrist }
 }
 export const easeInOut = (t: number) => { const c = Math.min(1, Math.max(0, t)); return c * c * (3 - 2 * c) }
+/** Critically damped follow of one axis. Same speed at any frame rate, no overshoot, safe to retarget mid-move. */
+export function smoothDamp(cur: number, goal: number, vel: number, smoothTime: number, dt: number): [number, number] {
+  const omega = 2 / smoothTime, x = omega * dt, decay = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x)
+  const change = cur - goal, temp = (vel + omega * change) * dt
+  return [goal + (change + temp) * decay, (vel - omega * temp) * decay]
+}
 export function lerp3(a: V3, b: V3, t: number): V3 { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t] }
