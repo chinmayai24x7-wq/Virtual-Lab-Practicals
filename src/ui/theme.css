@@ -79,3 +79,6 @@ table.rec{border-collapse:collapse;width:100%;font-size:13px}.rec th,.rec td{bor
   .panel.actions[style]{top:8px!important}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.cover { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(31, 42, 77, 0.35); }
+.cover .card2 { position: static; padding: 16px 20px; max-width: min(340px, 90%); text-align: center; font-size: 14px; }

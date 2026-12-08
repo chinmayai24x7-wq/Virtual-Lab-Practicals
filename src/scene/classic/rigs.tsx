@@ -65,7 +65,7 @@ function CircuitRig(p: RigProps) {
     {has(pl, 'wire') && <mesh position={[0.25, Y + 0.012, -0.18]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.003, 0.003, 0.4, 8]} /><meshStandardMaterial color="#C0793F" metalness={0.7} /></mesh>}
     {has(pl, 'ammeter') && <Dial position={[-0.2, Y, 0.22]} label="Ammeter" angle={needle(setV.key === 'I' ? s : 0, 1)} />}
     {has(pl, 'milliammeter') && <Dial position={[-0.2, Y, 0.22]} label="Milliammeter" angle={needle(m.I ?? 0, 5)} />}
-    {has(pl, 'voltmeter') && <Dial position={[0.2, Y, 0.22]} label="Voltmeter" angle={needle(V, exp.id === 'P6' ? 1 : 5)} />}
+    {has(pl, 'voltmeter') && <Dial position={[0.2, Y, 0.22]} label="Voltmeter" angle={needle(V, exp.id === 'P6' ? 1 : exp.id === 'P1' ? 10 : 5)} />}
     {has(pl, 'diode') && <Block position={[0.05, Y, -0.18]} label="Diode" size={[0.05, 0.03, 0.03]} color="#2B3A55" />}
     {has(pl, 'galvanometer') && <Dial position={[0, Y, 0.22]} label="Galvanometer" angle={needle(th + 20, 40)} />}
     {has(pl, 'resbox-r') && <Block position={[-0.38, Y, -0.18]} label={exp.id === 'P3' ? 'Resistance box R' : 'Resistance box'} size={[0.14, 0.05, 0.1]} color="#8E6B43" />}

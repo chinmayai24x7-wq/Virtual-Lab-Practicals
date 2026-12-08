@@ -10,6 +10,7 @@ import { gradeSalt, type SaltRecord } from '../chem/salt/grader'
 import type { TestId, Cue } from '../chem/salt/tests'
 import { Bottle, TestTube, Bunsen, Block } from '../scene/models'
 import { BENCH_Y } from '../scene/Room'
+import { useBench } from '../ui/useBench'
 import { useHands } from '../scene/handsStore'
 import type { DrawerItem } from '../ui/Drawer'
 import type { V3 } from '../scene/handsRig'
@@ -73,8 +74,8 @@ export function SaltLab({ onExit }: { onExit: () => void }) {
   const { attemptSeed } = useLab()
   const salt = useMemo(() => makeRng(attemptSeed).pick(SALTS), [attemptSeed])
   const logRef = useRef(EventLog.restore(`vlab.log.C3.${attemptSeed}`))
-  const [placed, setPlaced] = useState<string[]>([]); const [toast, setToast] = useState<string | null>(null)
-  const [obs, setObs] = useState<{ text: string; cue: Cue }[]>([]); const [book, setBook] = useState(false); const [marks, setMarks] = useState(false)
+  const [placed, setPlaced] = useBench<string[]>(`vlab.bench.C3.${attemptSeed}.placed`, []); const [toast, setToast] = useState<string | null>(null)
+  const [obs, setObs] = useBench<{ text: string; cue: Cue }[]>(`vlab.bench.C3.${attemptSeed}.obs`, []); const [book, setBook] = useState(false); const [marks, setMarks] = useState(false)
   const [rec, setRec] = usePersisted<SaltRecord>(`vlab.rec.salt.${attemptSeed}`, EMPTY_SALT)
   const [open, setOpen] = useState<'anion' | 'cation'>('anion'); const [mark, setMark] = useState(0)
   const reach = useHands(s => s.reach)
@@ -123,7 +124,7 @@ export function SaltLab({ onExit }: { onExit: () => void }) {
   return (
     <>
       <LabFrame title="Salt analysis" subtitle="Find one acid radical and one basic radical" leftTitle="Chemicals" rightTitle="Apparatus" leftItems={CHEM} rightItems={APP} placed={new Set(placed)} onPick={pick}
-        scene={scene} overlay={overlay} hint={hint} toast={toast} onRecord={() => setBook(true)} onMarks={() => setMarks(true)} onExit={onExit} />
+        scene={scene} overlay={overlay} hint={hint} toast={toast} onRecord={() => setBook(true)} onMarks={() => { setBook(false); setMarks(true) }} onExit={onExit} />
       {book && <SaltBook rec={rec} setRec={setRec} log={logLines} onClose={() => setBook(false)} />}
       {marks && <MarksPanel bestId="C3" sheet={sheet} title="Marks: salt analysis (10)" onClose={() => setMarks(false)} />}
     </>

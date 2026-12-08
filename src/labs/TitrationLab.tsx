@@ -12,6 +12,7 @@ import { gradeTitration, type TitrationRecord } from '../chem/titration/grader'
 import { BuretteStand, Flask, Bottle, Pipette, Tile, Beaker, Bunsen, Thermometer, Funnel, Block } from '../scene/models'
 import { BENCH_Y } from '../scene/Room'
 import { useClassic } from '../scene/look'
+import { useBench } from '../ui/useBench'
 import { useHands } from '../scene/handsStore'
 import type { DrawerItem } from '../ui/Drawer'
 import type { V3 } from '../scene/handsRig'
@@ -64,7 +65,7 @@ export function TitrationLab({ kind, onExit }: { kind: TitrationKind; onExit: ()
   const classic = useClassic(); const SLOT = classic ? CLASSIC_SLOT : NEW_SLOT
   const truth = useMemo(() => makeTitration(kind, attemptSeed), [kind, attemptSeed])
   const logRef = useRef(EventLog.restore(`vlab.log.${kind}.${attemptSeed}`)); const flash = useRef(0)
-  const [st, setSt] = useState<St>({ placed: [], rinsedB: false, filled: false, funnelOn: false, airGap: true, r0: 0, r: 0, pipRinsed: false, fas: false, acid: false, temp: 26, trial: 0, reading: false, tapOpen: false })
+  const [st, setSt] = useBench<St>(`vlab.bench.${kind}.${attemptSeed}`, { placed: [], rinsedB: false, filled: false, funnelOn: false, airGap: true, r0: 0, r: 0, pipRinsed: false, fas: false, acid: false, temp: 26, trial: 0, reading: false, tapOpen: false })
   const [toast, setToast] = useState<string | null>(null); const [book, setBook] = useState(false); const [marks, setMarks] = useState(false)
   const [rec, setRec] = usePersisted<TitrationRecord>(`vlab.rec.${kind}.${attemptSeed}`, EMPTY_TITRATION)
   const reach = useHands(s => s.reach)
@@ -74,6 +75,8 @@ export function TitrationLab({ kind, onExit }: { kind: TitrationKind; onExit: ()
   const upd = (p: Partial<St>) => setSt(s => ({ ...s, ...p }))
   const pt = (id: string, dy = 0.15): V3 => { const p = SLOT[id] ?? [0, BENCH_Y, 0]; return [p[0], p[1] + dy, p[2]] }
 
+  // a reload cannot leave the tap open
+  useEffect(() => { setSt(s => (s.tapOpen ? { ...s, tapOpen: false } : s)) }, [setSt])
   // heat loss and hold-to-run timers
   const heatRef = useRef<ReturnType<typeof setInterval> | null>(null); const flowRef = useRef<ReturnType<typeof setInterval> | null>(null)
   useEffect(() => { const t = setInterval(() => setSt(s => (s.temp > 26 && !heatRef.current ? { ...s, temp: Math.max(26, s.temp - 0.4) } : s)), 1000); return () => { clearInterval(t); if (heatRef.current) clearInterval(heatRef.current); if (flowRef.current) clearInterval(flowRef.current) } }, [])
@@ -159,7 +162,7 @@ export function TitrationLab({ kind, onExit }: { kind: TitrationKind; onExit: ()
     <>
       <LabFrame title={kind === 'FAS' ? 'Titration: KMnO₄ against FAS' : 'Titration: KMnO₄ against oxalic acid'} subtitle="Estimate the molarity of KMnO₄" leftTitle="Chemicals" rightTitle="Apparatus"
         leftItems={CHEM(kind)} rightItems={APP(kind)} placed={new Set(st.placed)} onPick={pick} scene={scene} overlay={overlay} hint={hint} toast={toast}
-        view={0.66} onRecord={() => setBook(true)} onMarks={() => setMarks(true)} onExit={onExit} />
+        view={0.66} onRecord={() => setBook(true)} onMarks={() => { setBook(false); setMarks(true) }} onExit={onExit} />
       {book && <TitrationBook rec={rec} setRec={setRec} kind={kind} onClose={() => setBook(false)} />}
       {marks && <MarksPanel bestId={kind === 'FAS' ? 'C1' : 'C2'} sheet={sheet} title="Marks: titration (10)" onClose={() => setMarks(false)} />}
     </>

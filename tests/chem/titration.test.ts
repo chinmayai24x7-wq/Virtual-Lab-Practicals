@@ -4,7 +4,7 @@ import { gradeTitration, type TitrationRecord } from '../../src/chem/titration/g
 import { EventLog } from '../../src/core/eventLog'
 
 const goodLog = (kind: 'FAS' | 'OXALIC' = 'FAS') => {
-  const l = new EventLog()
+  const l = new EventLog(); l.push('titrate.add')
   for (const k of ['burette.rinse', 'pipette.rinse', 'burette.airgap.removed', 'flask.acid.added']) l.push(k)
   if (kind === 'OXALIC') l.push('flask.heated', { tempC: 55 })
   return l

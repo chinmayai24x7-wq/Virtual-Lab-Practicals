@@ -6,6 +6,7 @@ import { useClassic } from '../scene/look'
 import { Drawer, type DrawerItem } from './Drawer'
 import { formatClock, remainingMs } from '../core/clock'
 import { useLab } from '../core/store'
+import { useBench } from './useBench'
 
 const webglOk = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')) } catch { return false } })()
 
@@ -16,19 +17,24 @@ export type FrameProps = {
   onRecord: () => void; onMarks: () => void; onExit: () => void
 }
 export function LabFrame(p: FrameProps) {
-  const { mode, startedAt } = useLab()
+  const { mode, startedAt, experimentId, attemptSeed } = useLab()
+  const [done, setDone] = useBench(`vlab.done.${experimentId}.${attemptSeed}`, false)
+  const [asking, setAsking] = useState(false)
   const classic = useClassic()
   const [now, setNow] = useState(Date.now())
   useEffect(() => { if (mode !== 'exam') return; const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t) }, [mode])
   const rem = startedAt ? remainingMs(startedAt, now) : 0
+  const exam = mode === 'exam', locked = exam && done
+  const submit = () => { setDone(true); setAsking(false); p.onMarks() }
+  useEffect(() => { if (exam && !done && startedAt && rem === 0) submit() }, [exam, done, startedAt, rem])
   return (
     <div className="app">
       <header className="topbar">
         <button className="btn small" onClick={p.onExit}>Home</button>
         <h1>{p.title}<span className="sub">{p.subtitle}</span></h1>
         {mode === 'exam' ? <span className={`timer ${rem < 600000 ? 'low' : ''}`} role="timer">{formatClock(rem)}</span> : <span className="timer">Practice</span>}
-        <button className="btn" onClick={p.onRecord}>Record</button>
-        <button className="btn primary" onClick={p.onMarks}>Check marks</button>
+        <button className="btn" onClick={p.onRecord} disabled={locked}>Record</button>
+        {exam && !done ? <button className="btn primary" onClick={() => setAsking(true)}>Submit exam</button> : <button className="btn primary" onClick={p.onMarks}>Check marks</button>}
       </header>
       <main className="stage">
         {webglOk ? (
@@ -40,6 +46,8 @@ export function LabFrame(p: FrameProps) {
         <Drawer side="right" title={p.rightTitle} items={p.rightItems} placed={p.placed} onPick={id => p.onPick(id, 'right')} />
         {p.hint && mode === 'practice' && <div className="panel hint">{p.hint}</div>}
         {p.overlay}
+        {asking && <div className="cover" role="alertdialog" aria-label="Submit exam"><div className="panel card2"><p><b>Submit your exam?</b></p><p>You will see your marks. After that you cannot change the record or the bench.</p><button className="btn" onClick={() => setAsking(false)}>Keep working</button> <button className="btn primary" onClick={submit}>Submit</button></div></div>}
+        {locked && <div className="cover"><div className="panel card2"><p><b>{rem === 0 ? 'Time is up' : 'Exam submitted'}</b></p><p>This attempt is closed.</p><button className="btn" onClick={p.onExit}>Home</button> <button className="btn primary" onClick={p.onMarks}>View marks</button></div></div>}
         {p.toast && <div className="toast" role="status">{p.toast}</div>}
       </main>
     </div>

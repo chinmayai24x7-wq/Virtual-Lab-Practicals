@@ -9,6 +9,7 @@ import { gradePhysics } from '../physics/grade'
 import type { PhysExperiment, PhysRecord } from '../physics/types'
 import { Block } from '../scene/models'
 import { BENCH_Y } from '../scene/Room'
+import { useBench } from '../ui/useBench'
 import { useHands } from '../scene/handsStore'
 import { RIG_CUSTOM, Rig } from './rigs'
 
@@ -17,14 +18,14 @@ const NOTE = (t: string) => <div style={{ fontSize: 13, padding: '6px 2px' }}>{t
 function readout(exp: PhysExperiment, key: string, label: string, v: Record<string, number>): ReactNode {
   const val = v[key]
   const id = exp.id
-  if (id === 'P1' || id === 'P8') return key === 'I' ? <Dial value={val} max={1} minor={0.02} major={0.2} unit="Ammeter (A)" /> : <Dial value={val} max={5} minor={0.1} major={1} unit="Voltmeter (V)" />
+  if (id === 'P1' || id === 'P8') return key === 'I' ? <Dial value={val} max={1} minor={0.02} major={0.2} unit="Ammeter (A)" /> : id === 'P1' ? <Dial value={val} max={10} minor={0.2} major={2} unit="Voltmeter (V)" /> : <Dial value={val} max={5} minor={0.1} major={1} unit="Voltmeter (V)" />
   if (id === 'P6') return key === 'V' ? <Dial value={val} max={1} minor={0.01} major={0.1} unit="Voltmeter (V)" /> : <Dial value={val} auto unit="Milliammeter (mA)" />
   if (id === 'P2' || id === 'P5' || id === 'P12') return <Ruler value={val} unit="m" />
   if (id === 'P9' || id === 'P13') return key === 'w' ? NOTE(val === 0 ? 'Mirror without water' : 'Mirror with water') : <Ruler value={val} unit="cm" />
   if (id === 'P7') return key === 'k' ? NOTE(['', 'R1: ink mark, no slab', 'R2: image of ink mark, slab in place', 'R3: chalk powder on the top surface'][val]) : key === 'main' ? <Vernier main={v.main} vdiv={v.vdiv} /> : null
   if (id === 'P11') return <Protractor angle={val} label={key === 'i' ? 'Angle of incidence i (set)' : 'Angle of deviation d'} />
   if (id === 'P3') return key === 'R' ? <ResBox ohms={val} /> : key === 'th' ? <Dial value={val} max={40} minor={1} major={5} unit="Galvanometer (div)" /> : null
-  if (id === 'P10') return key === 'R' ? <ResBox ohms={val} /> : <Dial value={val} max={40} minor={1} major={5} unit="Galvanometer (div), applied 3 V" />
+  if (id === 'P10') return key === 'R' ? <ResBox ohms={val} /> : <Dial value={val} max={50} minor={1} major={10} unit="Galvanometer (div), applied 3 V" />
   if (id === 'P4') return key === 'M' ? NOTE(`Load on the hanger: ${val} kg`) : <Ruler value={val} unit="m" windowCm={14} />
   return NOTE(`${label}: ${val}`)
 }
@@ -33,8 +34,9 @@ export function PhysicsLab({ exp, onExit }: { exp: PhysExperiment; onExit: () =>
   const { attemptSeed } = useLab()
   const truth = useMemo(() => exp.simulate(attemptSeed), [exp, attemptSeed])
   const logRef = useRef(EventLog.restore(`vlab.log.${exp.id}.${attemptSeed}`))
-  const [placed, setPlaced] = useState<string[]>([]); const [idx, setIdx] = useState(0); const [toast, setToast] = useState<string | null>(null)
-  const [panel, setPanel] = useState(false); const [book, setBook] = useState(false); const [marks, setMarks] = useState(false); const [S, setS] = useState(500)
+  const bk = `vlab.bench.${exp.id}.${attemptSeed}`
+  const [placed, setPlaced] = useBench<string[]>(`${bk}.placed`, []); const [idx, setIdx] = useBench(`${bk}.idx`, 0); const [toast, setToast] = useState<string | null>(null)
+  const [panel, setPanel] = useState(false); const [book, setBook] = useState(false); const [marks, setMarks] = useState(false); const [S, setS] = useBench(`${bk}.S`, 500)
   const [rec, setRec] = usePersisted<PhysRecord>(`vlab.rec.${exp.id}.${attemptSeed}`, emptyPhys(exp))
   const reach = useHands(s => s.reach)
   const say = (m: string) => { setToast(m); setTimeout(() => setToast(t => (t === m ? null : t)), 3000) }
@@ -87,7 +89,7 @@ export function PhysicsLab({ exp, onExit }: { exp: PhysExperiment; onExit: () =>
   return (
     <>
       <LabFrame title={exp.title} subtitle={exp.id} leftTitle="Items" rightTitle="Instruments" leftItems={exp.leftItems} rightItems={exp.rightItems} placed={new Set(placed)} onPick={pick}
-        scene={scene} overlay={overlay} hint={hint} toast={toast} onRecord={() => setBook(true)} onMarks={() => setMarks(true)} onExit={onExit} />
+        scene={scene} overlay={overlay} hint={hint} toast={toast} onRecord={() => setBook(true)} onMarks={() => { setBook(false); setMarks(true) }} onExit={onExit} />
       {book && <PhysBook exp={exp} rec={rec} setRec={setRec} truthGiven={given} onClose={() => setBook(false)} />}
       {marks && <MarksPanel bestId={exp.id} sheet={sheet} title={`Marks: ${exp.title} (20)`} onClose={() => setMarks(false)} />}
     </>

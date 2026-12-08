@@ -11,7 +11,7 @@ export function App() {
   useEffect(() => {
     const m = /^#\/([A-Z]\d+)(?:\/(exam|practice))?(?:\/(\d+))?$/.exec(location.hash)
     restore()
-    if (m) { const st = useLab.getState(); if (st.experimentId !== m[1] || m[3]) startAttempt(m[1], (m[2] as 'exam' | 'practice') ?? 'practice', m[3] ? Number(m[3]) : undefined) }
+    if (m) { const st = useLab.getState(); if (st.experimentId !== m[1] || (m[3] && st.attemptSeed !== Number(m[3]))) startAttempt(m[1], (m[2] as 'exam' | 'practice') ?? 'practice', m[3] ? Number(m[3]) : undefined) }
   }, [restore, startAttempt])
   if (!experimentId) return <Home />
   const key = `${experimentId}-${attemptSeed}`
