@@ -18,7 +18,7 @@ npm run build      # production + PWA (offline)
 Deep links: `/#/C1`, `/#/C3`, `/#/P7/exam`, `/#/P2/practice/42` (last number = seed).
 
 ## Layout
-`src/chem` and `src/physics` are pure TypeScript (no 3D) and fully tested. `src/scene` renders the room, hands and models. `src/labs` wires each experiment. `docs/` has the spec and plan.
+`src/chem` and `src/physics` are pure TypeScript (no 3D) and fully tested. `src/scene` renders the room, hands and models. `src/labs` wires each experiment. `docs/` has the spec, plan and source PDFs.
 
 ## Source of truth
-KSEAB practical schemes and lab manuals were used as the source. The source PDFs are not included in this repository (third-party material). Physics observation notebook was used for the experiment list only; all readings are generated from the physics.
+KSEAB practical schemes and lab manuals in `docs/source/`. Physics observation notebook was used for the experiment list only; all readings are generated from the physics.
