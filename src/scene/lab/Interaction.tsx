@@ -23,7 +23,7 @@ export function Interaction({ onActive }: { onActive?: (b: boolean) => void }) {
   const drag = useRef<Drag | null>(null); const pointers = useRef(new Map<number, { x: number; y: number }>()); const pinch = useRef<{ d: number; dist: number } | null>(null)
   const settle = useRef(new Map<string, V3>()); const hoverT = useRef(0); const downT = useRef(0); const downPos = useRef({ x: 0, y: 0 })
   const sizeRef = useRef(size); sizeRef.current = size
-  useEffect(() => { if (size.width < size.height * 0.9) { cam.pol1 = Math.min(cam.pol1, 0.85); cam.pol = cam.pol1 } }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (size.width < size.height * 0.9) { cam.pol1 = Math.min(cam.pol1, 0.85); cam.pol = cam.pol1; cam.dist1 = Math.max(cam.dist1, 2.4); cam.dist = cam.dist1 } }, []) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__three = { scene, camera, setCamera, gl } }, [scene, camera, gl])
 
   const setNdc = (e: { clientX: number; clientY: number }) => { const r = gl.domElement.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1) }
@@ -46,10 +46,11 @@ export function Interaction({ onActive }: { onActive?: (b: boolean) => void }) {
     return {}
   }
   const bounds = (x: number, z: number): [number, number] => [Math.max(-1.72, Math.min(1.72, x)), Math.max(-0.4, Math.min(0.5, z))]
+  const heldEvent = (on: boolean) => window.dispatchEvent(new CustomEvent('vlab:held', { detail: on }))
   const drop = () => {
     const h = ui.held; if (!h) return; const st = useBench.getState(); const xf = rt.xf.get(h.uid)!; const d = rt.d(h.uid)
     const [x, z] = bounds(xf.pos[0], xf.pos[2]); const rp = restPosition(st.items, h.uid, x, z)
-    xf.held = false; const lying = ['probe', 'paper', 'pipette'].includes(entryOf(st.items.find(i => i.uid === h.uid)!.catalogId).role); d.tiltTarget = lying ? 1.5 : 0; if (lying) { d.tiltDir = 0; rp[1] += 0.004 }; ui.held = undefined; settle.current.set(h.uid, rp); ui.use = false; onActive?.(false)
+    xf.held = false; const lying = ['probe', 'paper', 'pipette'].includes(entryOf(st.items.find(i => i.uid === h.uid)!.catalogId).role); d.tiltTarget = lying ? 1.5 : 0; if (lying) { d.tiltDir = 0; rp[1] += 0.004 }; ui.held = undefined; settle.current.set(h.uid, rp); ui.use = false; onActive?.(false); heldEvent(false)
     // over the sink: rinse the vessel clean
     if (Math.hypot(rp[0] - SINK_POS[0], rp[2] - SINK_POS[2]) < 0.15) rinse(h.uid)
     st.log(`Put down the ${entryOf(st.items.find(i => i.uid === h.uid)!.catalogId).name.toLowerCase()}`)
@@ -57,10 +58,18 @@ export function Interaction({ onActive }: { onActive?: (b: boolean) => void }) {
   const rinse = (uid: string) => { const st = useBench.getState(); const it = st.items.find(i => i.uid === uid); if (!it?.vesselId || !['test-tube', 'boiling-tube', 'beaker', 'conical-flask'].includes(entryOf(it.catalogId).chemKind ?? '')) return
     const c = entryOf(it.catalogId); if (c.role !== 'vessel' || it.params?.reagentId) return; const d = rt.d(uid)
     if (d.vol > 0 || d.obs?.precipitate) { rt.chem.empty(it.vesselId); d.vol = 0; d.obs = undefined; d.settle = 0; st.log(`Emptied and rinsed the ${c.name.toLowerCase()} at the sink`) } }
-  const grab = (uid: string, p: V3) => { const xf = rt.xf.get(uid)!; xf.held = true; rt.d(uid).tiltTarget = 0; ui.held = { uid, started: performance.now(), moved: 0, grabOffset: [xf.pos[0] - p[0], xf.pos[2] - p[2]] }; settle.current.delete(uid); useBench.getState().setSelected(uid); onActive?.(true) }
+  const grab = (uid: string, p: V3) => { const xf = rt.xf.get(uid)!; xf.held = true; rt.d(uid).tiltTarget = 0; ui.held = { uid, started: performance.now(), moved: 0, grabOffset: [xf.pos[0] - p[0], xf.pos[2] - p[2]] }; settle.current.delete(uid); useBench.getState().setSelected(uid); onActive?.(true); heldEvent(true) }
 
   useEffect(() => {
     const el = gl.domElement; el.style.touchAction = 'none'
+    // DOM name tag that follows the pointer over shelf bottles and bench items
+    const tip = document.createElement('div'); tip.setAttribute('role', 'tooltip')
+    tip.style.cssText = 'position:fixed;z-index:30;pointer-events:none;display:none;padding:4px 9px;border-radius:8px;background:rgba(16,22,31,.92);color:#fff;font:600 13px/1.3 system-ui,sans-serif;max-width:260px;box-shadow:0 2px 8px rgba(0,0,0,.3)'
+    document.body.appendChild(tip)
+    const moveTip = (x: number, y: number) => { tip.style.left = Math.min(x + 14, window.innerWidth - 270) + 'px'; tip.style.top = y + 16 + 'px' }
+    const showTip = (name: string, x: number, y: number) => { if (!name) { tip.style.display = 'none'; return } tip.textContent = name; moveTip(x, y); tip.style.display = 'block' }
+    const hideTip = () => { tip.style.display = 'none' }
+    el.addEventListener('pointerleave', hideTip); el.addEventListener('pointerdown', hideTip)
     const onDown = (e: PointerEvent) => {
       el.setPointerCapture(e.pointerId); pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY }); setNdc(e); downT.current = performance.now(); downPos.current = { x: e.clientX, y: e.clientY }
       if (pointers.current.size === 2) { if (ui.held) { ui.use = true; return } const [a, b] = [...pointers.current.values()]; pinch.current = { d: Math.hypot(a.x - b.x, a.y - b.y), dist: cam.dist1 }; drag.current = { kind: 'pan', x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; return }
@@ -79,6 +88,7 @@ export function Interaction({ onActive }: { onActive?: (b: boolean) => void }) {
       st.setSelected(undefined); drag.current = { kind: 'orbit', x: e.clientX, y: e.clientY }
     }
     const onMove = (e: PointerEvent) => {
+      if (drag.current || ui.held || ui.draft) hideTip(); else if (tip.style.display !== 'none') moveTip(e.clientX, e.clientY)
       setNdc(e); const prev = pointers.current.get(e.pointerId); if (prev) { prev.x = e.clientX; prev.y = e.clientY }
       const p0 = pointOnPlane(BENCH_Y + 0.05); if (p0) ui.ptrWorld = p0
       const dr = drag.current
@@ -88,7 +98,8 @@ export function Interaction({ onActive }: { onActive?: (b: boolean) => void }) {
       if (dr?.kind === 'pan') { panBy(e.clientX - dr.x, e.clientY - dr.y); dr.x = e.clientX; dr.y = e.clientY; return }
       if (dr?.kind === 'part') { dragPart(dr, e); return }
       if (ui.held) { ui.held.moved += Math.abs(e.movementX) + Math.abs(e.movementY); return }
-      const t = performance.now(); if (t - hoverT.current > 40) { hoverT.current = t; const pk = pick(); ui.hover = pk.uid; ui.hoverTerminal = pk.terminal !== undefined && pk.uid ? { uid: pk.uid, i: pk.terminal } : undefined; el.style.cursor = pk.shelf || pk.uid || pk.terminal !== undefined ? (pk.part || pk.terminal !== undefined ? 'pointer' : 'grab') : 'default' }
+      const t = performance.now(); if (t - hoverT.current > 40) { hoverT.current = t; const pk = pick(); ui.hover = pk.uid; ui.hoverTerminal = pk.terminal !== undefined && pk.uid ? { uid: pk.uid, i: pk.terminal } : undefined; { const st0 = useBench.getState(); const it0 = pk.uid ? st0.items.find(i => i.uid === pk.uid) : undefined; const name = pk.shelf ? (rt.chem.shelf().find(x => x.id === pk.shelf)?.label ?? '') : it0 ? String(it0.params?.label ?? entryOf(it0.catalogId).name) : ''; showTip(name, e.clientX, e.clientY) }
+      el.style.cursor = pk.shelf || pk.uid || pk.terminal !== undefined ? (pk.part || pk.terminal !== undefined ? 'pointer' : 'grab') : 'default' }
     }
     const onUp = (e: PointerEvent) => {
       pointers.current.delete(e.pointerId); setNdc(e)
@@ -120,7 +131,7 @@ export function Interaction({ onActive }: { onActive?: (b: boolean) => void }) {
     const kd = (e: KeyboardEvent) => onKey(e, true), ku = (e: KeyboardEvent) => onKey(e, false)
     el.addEventListener('pointerdown', onDown); el.addEventListener('pointermove', onMove); el.addEventListener('pointerup', onUp); el.addEventListener('pointercancel', onUp); el.addEventListener('wheel', onWheel, { passive: false }); el.addEventListener('contextmenu', onCtx)
     window.addEventListener('keydown', kd); window.addEventListener('keyup', ku)
-    return () => { el.removeEventListener('pointerdown', onDown); el.removeEventListener('pointermove', onMove); el.removeEventListener('pointerup', onUp); el.removeEventListener('pointercancel', onUp); el.removeEventListener('wheel', onWheel); el.removeEventListener('contextmenu', onCtx); window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku) }
+    return () => { el.removeEventListener('pointerleave', hideTip); el.removeEventListener('pointerdown', hideTip); tip.remove(); el.removeEventListener('pointerdown', onDown); el.removeEventListener('pointermove', onMove); el.removeEventListener('pointerup', onUp); el.removeEventListener('pointercancel', onUp); el.removeEventListener('wheel', onWheel); el.removeEventListener('contextmenu', onCtx); window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku) }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [gl, camera, scene])
 
@@ -169,7 +180,7 @@ export function Interaction({ onActive }: { onActive?: (b: boolean) => void }) {
     const h = ui.held
     if (h) {
       const it = items.find(i => i.uid === h.uid); const xf = rt.xf.get(h.uid)
-      if (!it || !xf) { ui.held = undefined } else {
+      if (!it || !xf) { ui.held = undefined; heldEvent(false) } else {
         const c = entryOf(it.catalogId); const d = rt.d(h.uid)
         const [tx, tz] = bounds(ui.ptrWorld[0] + h.grabOffset[0] * 0, ui.ptrWorld[2] + h.grabOffset[1] * 0)
         let target: V3 = restPosition(items, h.uid, tx, tz); target = [target[0], target[1] + (c.role === 'vessel' || c.role === 'dropper' ? 0.06 : 0.05), target[2]]

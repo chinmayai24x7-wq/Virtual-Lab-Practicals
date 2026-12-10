@@ -1,3 +1,5 @@
+import { physicsById } from '../physics/registry'
+
 export type AppRoute =
   | { kind: 'home' }
   | { kind: 'free'; subject: 'chem' | 'phys' }
@@ -20,3 +22,6 @@ export function routeToHash(route: Exclude<AppRoute, { kind: 'home' }>): string 
   if (route.kind === 'exam') return `#/${route.examId}/exam`
   return `#/${route.examId}`
 }
+
+/** True for the three chemistry exams and every registered physics experiment. */
+export const isKnownExam = (id: string): boolean => /^C[123]$/.test(id) || !!physicsById(id)

@@ -24,8 +24,8 @@ export const CATALOG: CatalogEntry[] = [
   e('conical-flask-250', 'Conical flask 250 mL', 'glassware', 'vessel', 0.044, { shape: 'conical-flask-250', chemKind: 'conical-flask', fill: true }),
   e('burette-50', 'Burette 50 mL with stand', 'glassware', 'burette', 0.1, { shape: 'burette-50', chemKind: 'burette', fill: true, fixed: true }),
   e('pipette-25', 'Pipette 25 mL with bulb', 'glassware', 'pipette', 0.012, { shape: 'pipette-25', chemKind: 'test-tube', fill: true }),
-  e('dropper-bottle', 'Dropper bottle', 'glassware', 'dropper', 0.025, { shape: 'dropper-bottle', chemKind: 'beaker', fill: true }),
-  e('reagent-bottle', 'Reagent bottle', 'glassware', 'vessel', 0.032, { shape: 'reagent-bottle', chemKind: 'beaker', fill: true }),
+  e('dropper-bottle', 'Empty dropper bottle', 'glassware', 'dropper', 0.025, { shape: 'dropper-bottle', chemKind: 'beaker', fill: true }),
+  e('reagent-bottle', 'Empty reagent bottle', 'glassware', 'vessel', 0.032, { shape: 'reagent-bottle', chemKind: 'beaker', fill: true }),
   e('measuring-cylinder-100', 'Measuring cylinder 100 mL', 'glassware', 'vessel', 0.036, { shape: 'measuring-cylinder-100', chemKind: 'beaker', fill: true }),
   e('funnel', 'Funnel', 'glassware', 'prop', 0.04),
   e('glass-rod', 'Glass rod', 'glassware', 'probe', 0.006, { probe: 'rod' }),
@@ -78,6 +78,10 @@ export const CATALOG: CatalogEntry[] = [
   e('sonometer', 'Sonometer', 'measuring', 'sonometer', 0.5),
   e('tuning-fork', 'Tuning fork', 'measuring', 'probe', 0.02, { probe: 'fork' }),
 ]
+export type Subject = 'chem' | 'phys'
+const PHYS_MEASURING = new Set(['vernier', 'screw-gauge', 'sonometer', 'tuning-fork'])
+/** Which practical an entry belongs to. Physics: circuits, optics and physics measuring tools. Chemistry: everything else. */
+export const subjectOf = (c: CatalogEntry): Subject => (c.group === 'electrical' || c.group === 'optical' || PHYS_MEASURING.has(c.id) ? 'phys' : 'chem')
 export const entryOf = (id: string): CatalogEntry => {
   if (id.startsWith('shelf:')) return CATALOG.find(c => c.id === 'reagent-bottle')!
   return CATALOG.find(c => c.id === id) ?? CATALOG[0]

@@ -3,3 +3,6 @@ dist
 dev-dist
 .superpowers
 release/
+# Built installers (electron-builder output); never commit binaries
+*.exe
+*.blockmap

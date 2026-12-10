@@ -13,9 +13,10 @@ const DPR: Record<Quality, [number, number]> = { low: [1, 1], medium: [1, 1.5], 
 
 function Scene() {
   const items = useBench(s => s.items); const quality = useBench(s => s.quality)
+  const chem = useBench(s => s.mode === 'free-chem' || (s.mode === 'exam' && !String(s.examId ?? '').startsWith('P')))
   rt.quality = quality
   return (<>
-    <LabRoom quality={quality} />
+    <LabRoom quality={quality} chem={chem} />
     {items.map(it => <ItemView key={it.uid} item={it} quality={quality} />)}
     <Streams /><Wires /><Interaction />
   </>)

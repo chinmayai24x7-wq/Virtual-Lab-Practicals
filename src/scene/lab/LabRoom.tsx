@@ -8,12 +8,12 @@ import { makeChem } from '../../bench/adapters'
 import { SHAPES } from '../../bench/vessels'
 import { useBench } from '../../bench/store'
 import type { Quality } from '../../bench/quality'
-import { floorTexture, labelTexture, tileTexture, woodTexture } from './textures'
+import { floorTexture, tileTexture, woodTexture } from './textures'
 import { glassGeometry, glassMaterial } from './glass'
 import { M } from './mats'
 
 /** Procedural lab: epoxy bench, tiled wall, window daylight, reagent shelf, steel sink, fume cupboard. */
-export function LabRoom({ quality }: { quality: Quality }) {
+export function LabRoom({ quality, chem = true }: { quality: Quality; chem?: boolean }) {
   const { gl, scene } = useThree()
   useEffect(() => {
     gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; gl.outputColorSpace = THREE.SRGBColorSpace; gl.localClippingEnabled = true
@@ -48,8 +48,8 @@ export function LabRoom({ quality }: { quality: Quality }) {
       <Sink />
       <mesh position={[0, BENCH_Y / 2 - 0.03, 0.05]}><boxGeometry args={[3.56, BENCH_Y - 0.06, 0.96]} /><meshStandardMaterial color="#e8e5da" roughness={0.6} /></mesh>
       {[-1.3, -0.45, 0.45, 1.3].map(x => (<mesh key={x} position={[x, 0.46, 0.535]}><boxGeometry args={[0.8, 0.82, 0.01]} /><meshStandardMaterial map={wood} roughness={0.7} /></mesh>))}
-      <Shelf quality={quality} />
-      <FumeCupboard />
+      {chem && <Shelf quality={quality} />}
+      {chem && <FumeCupboard />}
       {quality === 'medium' && <ContactShadows position={[0, BENCH_Y + 0.0015, 0.05]} scale={[3.4, 1.0]} width={3.4} height={1.0} far={0.45} blur={2.4} opacity={0.5} resolution={256} frames={Infinity} />}
     </group>
   )
@@ -81,6 +81,22 @@ function Sink() {
     <mesh position={[0.05, BENCH_Y + 0.2, -0.26]} rotation={[0, 0, Math.PI / 2]} material={M.steel}><cylinderGeometry args={[0.007, 0.007, 0.07, 8]} /></mesh>
   </group>)
 }
+/** Large dark label text for shelf bottles: short name, wrapped over up to 3 lines so it stays legible at bench distance. */
+const shelfLabelCache = new Map<string, THREE.CanvasTexture>()
+function shelfLabel(label: string): THREE.CanvasTexture {
+  const hit = shelfLabelCache.get(label); if (hit) return hit
+  const text = label.replace(/ solution$/i, '').replace(/ indicator$/i, '').replace(/^Concentrated /i, 'Conc. ').replace(/^Dilute /i, 'Dil. ').replace(/\s*\(.*\)$/, '')
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d')!
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#000'; g.lineWidth = 6; g.strokeRect(4, 4, 248, 248)
+  g.fillStyle = '#000'; g.textAlign = 'center'; g.textBaseline = 'middle'
+  const words = text.split(/\s+/); const lines: string[] = []; let cur = ''
+  for (const w of words) { if (cur && (cur + ' ' + w).length > 9 && lines.length < 2) { lines.push(cur); cur = w } else cur = cur ? cur + ' ' + w : w }
+  lines.push(cur)
+  let size = 84; const fit = () => { g.font = `800 ${size}px Arial, sans-serif` }; fit()
+  while (size > 24 && Math.max(...lines.map(l => g.measureText(l).width)) > 232) { size -= 4; fit() }
+  const lh = size * 1.08; lines.forEach((l, i) => g.fillText(l, 128, 128 + (i - (lines.length - 1) / 2) * lh))
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; shelfLabelCache.set(label, t); return t
+}
 function Shelf({ quality }: { quality: Quality }) {
   const max = quality === 'low' ? 24 : quality === 'medium' ? 36 : 60
   const bottles = useMemo(() => {
@@ -90,7 +106,7 @@ function Shelf({ quality }: { quality: Quality }) {
     return out
   }, [max])
   const shape = SHAPES['reagent-bottle']; const geo = useMemo(() => glassGeometry(shape, 14), [shape]); const mat = glassMaterial(quality)
-  const lbl = useMemo(() => bottles.map(b => labelTexture(b.label.replace(/ solution$/i, '').replace(/ indicator$/i, ''))), [bottles])
+  const lbl = useMemo(() => bottles.map(b => shelfLabel(b.label)), [bottles])
   const per = 17, tiers = Math.ceil(bottles.length / per)
   return (<group position={[-0.72, 0, -0.42]}>
     {Array.from({ length: tiers }).map((_, t) => (<group key={t} position={[0, 1.27 + t * 0.34, 0]}>
@@ -101,7 +117,7 @@ function Shelf({ quality }: { quality: Quality }) {
       <group key={b.id} position={[x, 1.27 + t * 0.34 + 0.005, 0]} userData={{ shelf: b.id }} scale={b.kind === 'indicator' ? 0.8 : 0.9}>
         <mesh geometry={geo} material={mat} userData={{ shelf: b.id }} />
         <mesh position={[0, 0.045, 0]} userData={{ shelf: b.id }}><cylinderGeometry args={[shape.inner[1][0] * 0.96, shape.inner[1][0] * 0.96, 0.088, 14]} /><meshStandardMaterial color={b.c} transparent={!b.solid} opacity={b.solid ? 1 : 0.85} roughness={b.solid ? 0.95 : 0.1} /></mesh>
-        <mesh position={[0, 0.06, 0]} userData={{ shelf: b.id }}><cylinderGeometry args={[0.0306, 0.0306, 0.05, 16, 1, true, -0.95, 1.9]} /><meshStandardMaterial map={lbl[i]} roughness={0.8} side={THREE.DoubleSide} /></mesh>
+        <mesh position={[0, 0.058, 0]} userData={{ shelf: b.id }}><cylinderGeometry args={[0.0306, 0.0306, 0.08, 16, 1, true, -1.1, 2.2]} /><meshStandardMaterial map={lbl[i]} roughness={0.8} side={THREE.DoubleSide} /></mesh>
       </group>) })}
   </group>)
 }
