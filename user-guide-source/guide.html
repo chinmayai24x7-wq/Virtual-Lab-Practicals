@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Virtual Lab: User Guide</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", Arial, sans-serif; color: #1d2b36; font-size: 11.5pt; line-height: 1.5; margin: 0; }
+section.page { page-break-after: always; min-height: 250mm; position: relative; }
+section.page:last-child { page-break-after: auto; }
+h1 { font-size: 24pt; color: #1f4e79; margin: 0 0 6pt; }
+h2 { font-size: 16pt; color: #1f4e79; border-bottom: 2px solid #9cc3e5; padding-bottom: 3pt; margin: 4pt 0 10pt; }
+h3 { font-size: 12.5pt; color: #2e6da4; margin: 12pt 0 4pt; }
+a { color: #1f6fb2; text-decoration: none; }
+.back { position: absolute; top: -6mm; right: 0; font-size: 9.5pt; }
+.chap-no { font-size: 10pt; color: #6b8299; text-transform: uppercase; letter-spacing: 1px; }
+.tip { background: #eaf4e4; border-left: 5px solid #5a9e3a; padding: 7pt 10pt; margin: 10pt 0; border-radius: 4pt; }
+.warn { background: #fdf1e1; border-left: 5px solid #d9822b; padding: 7pt 10pt; margin: 10pt 0; border-radius: 4pt; }
+.tip b, .warn b { display: block; margin-bottom: 2pt; }
+.say { font-style: italic; color: #4a5f70; }
+.steps li { margin-bottom: 4pt; }
+.steps { padding-left: 20pt; }
+.steps b.n { display: inline-block; width: 18pt; height: 18pt; line-height: 18pt; text-align: center; background: #2e6da4; color: #fff; border-radius: 9pt; font-size: 9.5pt; margin-right: 4pt; }
+.fig { text-align: center; margin: 10pt 0; }
+.fig img { max-width: 100%; border: 1px solid #c8d6e2; border-radius: 6pt; }
+.fig .cap { font-size: 9.5pt; color: #5b6f80; margin-top: 3pt; }
+.flow { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4pt; margin: 12pt 0; }
+.flow .box { border: 2px solid #2e6da4; background: #f0f6fc; border-radius: 8pt; padding: 6pt 9pt; font-size: 10pt; text-align: center; width: 118pt; min-height: 40pt; display: flex; align-items: center; justify-content: center; }
+.flow .box.dec { background: #fff7e0; border-color: #c99a2e; border-radius: 22pt; }
+.flow .box.end { background: #e6f4e8; border-color: #4f9a5c; }
+.flow .arr { font-size: 16pt; color: #2e6da4; font-weight: bold; }
+.flow .lbl { font-size: 8.5pt; color: #5b6f80; display: block; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0; font-size: 10.5pt; }
+th, td { border: 1px solid #c8d6e2; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+th { background: #e4eef8; }
+kbd { font-family: Consolas, monospace; background: #f1f4f7; border: 1px solid #b9c6d2; border-bottom-width: 2px; border-radius: 3pt; padding: 0 4pt; font-size: 9.5pt; }
+.card-grid { display: flex; flex-wrap: wrap; gap: 8pt; }
+.card { flex: 1 1 45%; border: 1px solid #c8d6e2; border-radius: 6pt; padding: 7pt 9pt; background: #fbfdff; }
+.card b { color: #1f4e79; }
+.toc a { display: block; padding: 3pt 0; border-bottom: 1px dotted #c8d6e2; font-size: 12pt; }
+.toc span.pg { float: right; color: #6b8299; }
+.cover { text-align: center; padding-top: 40mm; }
+.cover .big { font-size: 40pt; color: #1f4e79; font-weight: bold; margin: 0; }
+.cover .sub { font-size: 14pt; color: #4a5f70; margin: 6pt 0 30pt; }
+.cover .bar { height: 8px; width: 160pt; margin: 0 auto 24pt; background: linear-gradient(90deg,#2e6da4,#5a9e3a); border-radius: 4px; }
+.mock { border: 2px solid #2e6da4; border-radius: 8pt; padding: 8pt; background: #f7fbff; margin: 10pt auto; max-width: 420pt; }
+.mock .bar { background: #dfe9f3; border-radius: 4pt; padding: 3pt 6pt; font-size: 9pt; color:#355; }
+.mock .row { display:flex; gap:6pt; margin-top:6pt; }
+.mock .btn { border:1px solid #2e6da4; border-radius:4pt; padding:3pt 7pt; font-size:9.5pt; background:#fff; }
+.mock .btn.on { background:#2e6da4; color:#fff; }
+.glossary td:first-child { width: 28%; font-weight: bold; color: #1f4e79; }
+.quiz li { margin-bottom: 6pt; }
+.ans { color: #2f6b3a; font-size: 10.5pt; }
+.exp-table td:first-child { width: 14%; font-weight: bold; }
+</style></head>
+<body>
+
+<!-- 1 COVER -->
+<section class="page" id="cover">
+  <div class="cover">
+    <div class="bar"></div>
+    <p class="big">Virtual Lab</p>
+    <p class="sub">A friendly user guide for II PUC chemistry and physics practicals</p>
+    <p>Learn the bench, do an experiment, and check your marks.</p>
+    <p style="margin-top:40pt"><a href="#start">Start here →</a> &nbsp;·&nbsp; <a href="#contents">Contents</a></p>
+    <p style="margin-top:60pt;font-size:9.5pt;color:#6b8299">Works with the installed Virtual Lab app.<br>Guide version 1.0 · December 2026</p>
+  </div>
+</section>
+
+<!-- 2 CONTENTS -->
+<section class="page" id="contents">
+  <h2>Contents <span style="font-size:10pt;color:#6b8299">(click any line to jump)</span></h2>
+  <div class="toc">
+    <a href="#start">1. Start here</a>
+    <a href="#home">2. The home screen</a>
+    <a href="#bench">3. The bench and your first move</a>
+    <a href="#shelf">4. The apparatus shelf</a>
+    <a href="#controls">5. Bench controls (hands-on)</a>
+    <a href="#record">6. The Record book</a>
+    <a href="#exam">7. Exam practice and the 2-hour timer</a>
+    <a href="#debrief">8. Submitting and the debrief</a>
+    <a href="#chem">9. Chemistry experiments (C1–C3)</a>
+    <a href="#phys">10. Physics experiments (P1–P13)</a>
+    <a href="#settings">11. Settings, discoveries and sound</a>
+    <a href="#tips">12. Tips and common mistakes</a>
+    <a href="#glossary">13. Glossary</a>
+  </div>
+</section>
+
+<!-- 3 START HERE -->
+<section class="page" id="start">
+  <a class="back" href="#contents">↑ Back to contents</a>
+  <div class="chap-no">Chapter 1</div>
+  <h2>Start here</h2>
+  <p>Virtual Lab is a <b>3D practical lab</b> (a <i>simulation</i>: a computer copy of a real lab) for Karnataka II PUC students. Two gloved hands work at a bench. You pick up glass, chemicals and instruments, and you read the results yourself, just as in a real exam. <span class="say">There are no answers printed in the room.</span></p>
+  <h3>What you can do</h3>
+  <div class="card-grid">
+    <div class="card"><b>Free Chemistry</b><br>An open chemistry bench. Mix, heat and watch colour, gas and solid changes.<br><a href="#chem">See chemistry →</a></div>
+    <div class="card"><b>Free Physics</b><br>Circuits and optics. Wire up cells, keys and meters, or place lenses and mirrors.<br><a href="#phys">See physics →</a></div>
+    <div class="card"><b>Exam practice</b><br>Pick C1–C3 or P1–P13. A real-style 2-hour timer runs, and the marks are graded at the end.<br><a href="#exam">See exams →</a></div>
+    <div class="card"><b>Two modes</b><br><b>Practice</b> gives hints. <b>Exam</b> has no hints and a timer. Practice is best for your first runs.</div>
+  </div>
+  <h3>Your first 3 minutes</h3>
+  <ol class="steps">
+    <li><b class="n">1</b>Open the app. On the home screen, click <b>Exam practice</b> and choose <b>C1</b> or <b>P7</b>.</li>
+    <li><b class="n">2</b>Read the three short tips in the pop-up, then click <b>Next</b> until <b>Finish</b>.</li>
+    <li><b class="n">3</b>Open the apparatus panel on the left, click one item, and watch it appear on the bench.</li>
+    <li><b class="n">4</b>Press <kbd>?</kbd> at any time to see every key.</li>
+  </ol>
+  <div class="tip"><b>Tip</b>The app is honest. If you do the wrong step, the apparatus shows the result of that step. Think about why before you try again.</div>
+</section>
+
+<!-- 4 HOME -->
+<section class="page" id="home">
+  <a class="back" href="#contents">↑ Back to contents</a>
+  <div class="chap-no">Chapter 2</div>
+  <h2>The home screen</h2>
+  <div class="fig"><img src="img/home.png" style="width:440pt" alt="Home screen with three doors and exam readiness cards"><div class="cap">Figure 1. The home screen. Three doors (Free Chemistry, Free Physics, Exam practice) and the Exam readiness cards at the bottom.</div></div>
+  <table>
+    <tr><th>Part</th><th>What it does</th></tr>
+    <tr><td><b>Free Chemistry</b></td><td>Opens the chemistry bench with no marks. Open it (opens the app).</td></tr>
+    <tr><td><b>Free Physics</b></td><td>Opens the physics bench with no marks. Open it (opens the app).</td></tr>
+    <tr><td><b>Exam practice</b></td><td>Opens the list of all experiments. You then choose one.</td></tr>
+    <tr><td><b>Unfinished bench</b></td><td>Appears only if you left work. Click it to carry on exactly where you stopped.</td></tr>
+    <tr><td><b>Exam readiness cards</b></td><td>One card for each main experiment (C1, C2, C3, P1, P2, P5, P7, P13). Shows your best mark and how much practice you have done. Click a card to start that exam.</td></tr>
+  </table>
+  <p>Readiness is worked out from your best mark (up to 10 marks counts for 75%) and your practice time (45 minutes counts for 25%). Keep practising to reach 100%.</p>
+</section>
+
+<!-- 5 BENCH -->
+<section class="page" id="bench">
+  <a class="back" href="#contents">↑ Back to contents</a>
+  <div class="chap-no">Chapter 3</div>
+  <h2>The bench and your first move</h2>
+  <p>The screen has three main parts. Learn them once and every experiment becomes easier.</p>
+  <div class="mock"><div class="bar">Top bar: ← Back · Experiment name · Timer (exams) · ★ Discoveries · Record book · Settings</div>
+    <div class="row"><div style="width:30%;border:1px dashed #2e6da4;padding:6pt;font-size:9.5pt">Left: <b>Apparatus panel</b> (the shelf)</div><div style="flex:1;border:1px dashed #5a9e3a;padding:6pt;font-size:9.5pt;text-align:center;align-self:center">Middle: <b>3D bench</b><br>your hands work here</div></div>
+    <div class="row" style="justify-content:space-between;font-size:9.5pt"><span>Bottom-right: <b>Explain my bench</b> (after the lab)</span><span>Exam only: <b>Submit exam</b></span></div>
+  </div>
+  <div class="fig"><img src="img/freechem.png" style="width:400pt" alt="Free chemistry bench with apparatus list open"><div class="cap">Figure 2. Free Chemistry: the apparatus list open on the left, the chemistry bench in the middle.</div></div>
+  <h3>Your first move, step by step</h3>
+  <ol class="steps">
+    <li><b class="n">1</b>Find the item you need in the left panel (type in the search box if you like).</li>
+    <li><b class="n">2</b>Click it. It appears on the bench.</li>
+    <li><b class="n">3</b>Click it again to pick it up. Then click where you want to put it down.</li>
+  </ol>
+  <div class="warn"><b>Careful</b>Your first Exam practice shows a short 3-step pop-up. You can press <b>Skip</b> at any time. It does not come back.</div>
+</section>
+
+<!-- 6 SHELF -->
+<section class="page" id="shelf">
+  <a class="back" href="#contents">↑ Back to contents</a>
+  <div class="chap-no">Chapter 4</div>
+  <h2>The apparatus shelf</h2>
+  <p>The panel on the left is the <b>shelf</b>. It lists everything you can bring to the bench, grouped by type.</p>
+  <table>
+    <tr><th>Panel</th><th>Chemistry</th><th>Physics</th></tr>
+    <tr><td>Search box</td><td>Search apparatus and chemicals</td><td>Search apparatus</td></tr>
+    <tr><td>Groups</td><td>Chemicals (by bottle type), then Glassware, Heating, Measuring, Misc.</td><td>Electrical, Optical, Measuring, Misc.</td></tr>
+    <tr><td>Wall shelf</td><td>"Look at wall shelf" moves the camera to the reagent bottles. "Back to bench" returns.</td><td>Not used</td></tr>
+    <tr><td>Collapse</td><td colspan="2">Click the ← arrow to fold the panel away. Click <b>Apparatus</b> on the edge to open it again.</td></tr>
+  </table>
+  <div class="tip"><b>Tip</b>Search by the first word. Type "burette" or "lens" and the list narrows at once.</div>
+  <div class="fig"><img src="img/picker.png" style="width:330pt" alt="Choose an experiment list"><div class="cap">Figure 3. The Exam practice list. Each button shows the code (C1 … P13) and the experiment name.</div></div>
+</section>
+
+<!-- 7 CONTROLS -->
+<section class="page" id="controls">
+  <a class="back" href="#contents">↑ Back to contents</a>
+  <div class="chap-no">Chapter 5</div>
+  <h2>Bench controls (hands-on)</h2>
+  <p>Press <kbd>?</kbd> at any time to see this list in the app. Each row is one action.</p>
+  <table>
+    <tr><th>Action</th><th>How to do it</th></tr>
+    <tr><td>Pick up / put down</td><td>Click an item. Click again to put it down.</td></tr>
+    <tr><td>Tilt a held vessel</td><td>Mouse wheel, or <kbd>E</kbd> (tilt more) and <kbd>Q</kbd> (tilt less). <kbd>T</kbd> toggles tilt.</td></tr>
+    <tr><td>Pour</td><td>Carry the vessel over another vessel, then tilt.</td></tr>
+    <tr><td>Use (dropper, pipette)</td><td>Press <kbd>Space</kbd> to squeeze a dropper or draw with a pipette.</td></tr>
+    <tr><td>Rotate a held item</td><td><kbd>R</kbd></td></tr>
+    <tr><td>Light a burner</td><td>Open its gas knob first, then press <kbd>L</kbd>.</td></tr>
+    <tr><td>Turn a stopcock or knob</td><td>Click it.</td></tr>
+    <tr><td>Remove an item</td><td>Select it and press <kbd>Del</kbd>.</td></tr>
+    <tr><td>Look around</td><td>Drag to orbit. Right-drag to pan. Scroll (when nothing is held) to zoom.</td></tr>
+    <tr><td>Put down / close</td><td><kbd>Esc</kbd> puts a held item down or closes the open panel.</td></tr>
+    <tr><td>Record book</td><td><kbd>N</kbd></td></tr>
+  </table>
+  <div class="flow">
+    <div class="box">Click item</div><span class="arr">→</span>
+    <div class="box">Held in hand</div><span class="arr">→</span>
+    <div class="box dec">Over a vessel?</div><span class="arr">→</span>
+    <div class="box end">Tilt with wheel / E / Q</div>
+  </div>
+  <p class="say" style="text-align:center">How a pour works: pick up, move over the target, tilt.</p>
+</section>
+
+<!-- 8 RECORD BOOK -->
+<section class="page" id="record">
+  <a class="back" href="#contents">↑ Back to contents</a>
+  <div class="chap-no">Chapter 6</div>
+  <h2>The Record book</h2>
+  <p>Open it with the book icon or <kbd>N</kbd>. It has two tabs. It is the same notebook you would write in during the real practical.</p>
+  <h3>Observations tab</h3>
+  <p>Write what you <b>see</b> (colour, gas, solid, heat) in <i>Observation</i>. Write what you <b>think it means</b> in <i>Inference</i>. Keep these apart. Graders look for both.</p>
+  <h3>Calculations tab</h3>
+  <table>
+    <tr><th>Row</th><th>Titration (C1, C2)</th><th>Salt analysis (C3)</th></tr>
+    <tr><td>1</td><td>Trial 1: initial burette reading (mL)</td><td>Preliminary test 1</td></tr>
+    <tr><td>2</td><td>Trial 1: final burette reading (mL)</td><td>Preliminary test 2</td></tr>
+    <tr><td>3</td><td>Trial 2: initial burette reading (mL)</td><td>Preliminary test 3</td></tr>
+    <tr><td>4</td><td>Trial 2: final burette reading (mL)</td><td>Note 4</td></tr>
+    <tr><td>5</td><td>Concordant volume (mL)</td><td>Note 5</td></tr>
+    <tr><td>6</td><td>Molarity of KMnO₄ (M)</td><td>Note 6</td></tr>
+  </table>
+  <p>For physics, rows 1–6 are simply "Reading 1" to "Reading 6". Write the principle, formula, table and calculation in the Calculations text box.</p>
+  <div class="tip"><b>Tip</b>Your entries are saved as you type. The <b>action journal</b> at the bottom is a list of what you did, with the time in seconds. It is only a record. It is not a hint.</div>
+  <div class="fig"><img src="img/onboard.png" style="width:300pt" alt="Three controls pop-up"><div class="cap">Figure 4. The three-step pop-up you see on your first visit.</div></div>
+</section>
+
+<!-- 9 EXAM -->
+<section class="page" id="exam">
+  <a class="back" href="#contents">↑ Back to contents</a>
+  <div class="chap-no">Chapter 7</div>
+  <h2>Exam practice and the 2-hour timer</h2>
+  <div class="flow">
+    <div class="box">Home: Exam practice</div><span class="arr">→</span>
+    <div class="box">Pick C1–C3 or P1–P13</div><span class="arr">→</span>
+    <div class="box dec">Practice or Exam?</div><span class="arr">→</span>
+    <div class="box end">Work, then Submit</div>
+  </div>
+  <table>
+    <tr><th>Feature</th><th>Practice (hints)</th><th>Exam (real)</th></tr>
+    <tr><td>Timer</td><td>Counts up in practice</td><td>2 hours. Warning at 10 minutes left. At 0 the Submit box opens.</td></tr>
+    <tr><td>Hints</td><td>Yes, guided steps</td><td>No hints</td></tr>
+    <tr><td>Explain my bench</td><td>Available after work</td><td>Turned off</td></tr>
+    <tr><td>Unknowns</td><td>Randomised each attempt</td><td>Randomised each attempt</td></tr>
+  </table>
+  <div class="tip"><b>Good to know</b>Each attempt uses a random seed (a number that sets the unknown). Refreshing the page keeps the same attempt. You can deep-link to a fixed attempt, for example #/P2/practice/42 (opens the app).</div>
+  <div class="warn"><b>Careful</b>The readings are never printed for you. Read them off the burette scale, ruler, dials, vernier and protractor, as in the real lab.</div>
+</section>
+
+<!-- 10 DEBRIEF -->
+<section class="page" id="debrief">
+  <a class="back" href="#contents">↑ Back to contents</a>
+  <div class="chap-no">Chapter 8</div>
+  <h2>Submitting and the debrief</h2>
+  <ol class="steps">
+    <li><b class="n">1</b>Fill in the <b>Record book</b> (both tabs) before you submit.</li>
+    <li><b class="n">2</b>Click <b>Submit exam</b> at the bottom right, then <b>Submit now</b>. Click <b>Keep working</b> to go back.</li>
+    <li><b class="n">3</b>The <b>Exam debrief</b> opens. It shows your total, the <b>mark scheme</b>, a <b>What to fix</b> list and the <b>Action replay</b>.</li>
+  </ol>
+  <p>The debrief grades your work against the KSEAB practical scheme. The best mark is saved for the readiness card. Once you submit, you cannot change your answers.</p>
+  <table>
+    <tr><th>Your result</th><th>Message you see</th></tr>
+    <tr><td>70% or more</td><td>A strong attempt. Check the mark scheme for any marks you missed.</td></tr>
+    <tr><td>40% to 69%</td><td>A fair start. The mark scheme shows where marks were lost.</td></tr>
+    <tr><td>Under 40%</td><td>Few marks. Fill in the Record book, follow the method, and try again.</td></tr>
+  </table>
+  <div class="tip"><b>Tip</b>Read "What to fix" first, then go back to the bench and redo only that step.</div>
+</section>
+
+<!-- 11 CHEM -->
+<section class="page" id="chem">
+  <a class="back" href="#contents">↑ Back to contents</a>
+  <div class="chap-no">Chapter 9</div>
+  <h2>Chemistry experiments (C1–C3)</h2>
+  <table class="exp-table">
+    <tr><th>Code</th><th>Experiment</th><th>Aim</th><th>Open it</th></tr>
+    <tr><td>C1</td><td>Titration: KMnO₄ vs FAS</td><td>Find the molarity of KMnO₄ by titrating against standard FAS</td><td>C1 exam</td></tr>
+    <tr><td>C2</td><td>Titration: KMnO₄ vs oxalic acid</td><td>Find the molarity of KMnO₄ using oxalic acid (you heat the acid)</td><td>C2 exam</td></tr>
+    <tr><td>C3</td><td>Salt analysis</td><td>Identify the anion and cation of the unknown salt (13 salts possible)</td><td>C3 exam</td></tr>
+  </table>
+  <h3>How a titration works (C1, C2)</h3>
+  <div class="flow">
+    <div class="box">Fill burette with KMnO₄</div><span class="arr">→</span>
+    <div class="box">Pipette FAS / oxalic acid into flask</div><span class="arr">→</span>
+    <div class="box">Add dilute H₂SO₄, titrate</div><span class="arr">→</span>
+    <div class="box dec">Faint pink stays after swirling?</div><span class="arr">→</span>
+    <div class="box end">Record end reading</div>
+  </div>
+  <p>Read the burette at the bottom of the meniscus (the curve of the liquid). Repeat until the two readings agree within 0.1 mL (concordant). Use the white tile to see the pink end point.</p>
+  <h3>How salt analysis works (C3)</h3>
+  <p>Do the dry tests first (heat, flame), then the wet tests on a small amount dissolved in distilled water. Compare each result with the test chart. Write each test in the Record book.</p>
+  <div class="tip"><b>Tip</b>Chemistry is the weakest area for many students. Start with the Free Chemistry bench, mix two clear solutions, and watch what happens before you attempt C3.</div>
+</section>
+
+<!-- 12 PHYS -->
+<section class="page" id="phys">
+  <a class="back" href="#contents">↑ Back to contents</a>
+  <div class="chap-no">Chapter 10</div>
+  <h2>Physics experiments (P1–P13)</h2>
+  <table class="exp-table">
+    <tr><th>Code</th><th>Experiment</th><th>Open it</th></tr>
+    <tr><td>P1</td><td>Resistivity of the material of a wire (vernier, screw gauge)</td><td>P1</td></tr>
+    <tr><td>P2</td><td>Focal length of a convex lens (u–v graph)</td><td>P2</td></tr>
+    <tr><td>P3</td><td>Figure of merit of a galvanometer (half-deflection)</td><td>P3</td></tr>
+    <tr><td>P4</td><td>Frequency of AC using a sonometer</td><td>P4</td></tr>
+    <tr><td>P5</td><td>Focal length of a concave mirror</td><td>P5</td></tr>
+    <tr><td>P6</td><td>I–V characteristic of a p-n junction diode (forward bias)</td><td>P6</td></tr>
+    <tr><td>P7</td><td>Refractive index of glass (shift method)</td><td>P7</td></tr>
+    <tr><td>P8</td><td>Resistance per unit length of a wire (graph)</td><td>P8</td></tr>
+    <tr><td>P9</td><td>Refractive index of water (concave mirror)</td><td>P9</td></tr>
+    <tr><td>P10</td><td>Converting a galvanometer into a voltmeter</td><td>P10</td></tr>
+    <tr><td>P11</td><td>Angle of minimum deviation of a prism</td><td>P11</td></tr>
+    <tr><td>P12</td><td>Focal length of a convex mirror (using a convex lens)</td><td>P12</td></tr>
+    <tr><td>P13</td><td>Refractive index of water (convex lens and plane mirror)</td><td>P13</td></tr>
+  </table>
+  <h3>Electric circuits: how to connect</h3>
+  <div class="flow">
+    <div class="box">Cell + key</div><span class="arr">→</span>
+    <div class="box">Resistor / wire</div><span class="arr">→</span>
+    <div class="box dec">Terminals match?</div><span class="arr">→</span>
+    <div class="box end">Current flows, meter reads</div>
+  </div>
+  <h3>Optics: on the optical bench</h3>
+  <div class="flow">
+    <div class="box">Place lamp / pin</div><span class="arr">→</span>
+    <div class="box">Put lens or mirror</div><span class="arr">→</span>
+    <div class="box">Move screen to sharp image</div><span class="arr">→</span>
+    <div class="box end">Read u and v</div>
+  </div>
+  <div class="tip"><b>Tip</b>In physics, an image is sharp only at one screen position. Move the screen slowly and note the exact spot.</div>
+</section>
+
+<!-- 13 SETTINGS -->
+<section class="page" id="settings">
+  <a class="back" href="#contents">↑ Back to contents</a>
+  <div class="chap-no">Chapter 11</div>
+  <h2>Settings, discoveries and sound</h2>
+  <table>
+    <tr><th>Setting</th><th>What it does</th></tr>
+    <tr><td>Quality</td><td>auto, low, medium or high. Use low if the bench is slow.</td></tr>
+    <tr><td>Explain my bench</td><td>After a practice run, describes what has happened in each vessel. Never in exam mode.</td></tr>
+    <tr><td>Sound</td><td>Glass, pour and burner sounds. Off by default.</td></tr>
+    <tr><td>Reduced motion</td><td>Keeps the interface still.</td></tr>
+    <tr><td>Larger text</td><td>Makes the interface text bigger.</td></tr>
+    <tr><td>About the simulation</td><td>Lists what the simulation does not model (for example, some slow reactions).</td></tr>
+  </table>
+  <h3>Discoveries (★)</h3>
+  <p>The star button lists phenomena you have seen, such as "A brown gas rises", "The flame burns crimson" or "The diode begins conducting". Each one unlocks when it happens on your bench. The count shows how many you have observed.</p>
+  <div class="tip"><b>Tip</b>Write your observation in the Record book as soon as you see a change. Discoveries are a bonus, not marks.</div>
+</section>
+
+<!-- 14 TIPS -->
+<section class="page" id="tips">
+  <a class="back" href="#contents">↑ Back to contents</a>
+  <div class="chap-no">Chapter 12</div>
+  <h2>Tips and common mistakes</h2>
+  <div class="card-grid">
+    <div class="card"><b>Read the scale properly</b><br>Burette: read the bottom of the meniscus at eye level. Ruler: read both ends.</div>
+    <div class="card"><b>Rinse first</b><br>Rinse the burette and pipette with the solution they will hold.</div>
+    <div class="card"><b>Units matter</b><br>Write mL, cm, Ω and M. Missing units lose marks.</div>
+    <div class="card"><b>Keep the air gap out</b><br>No air bubble in the burette tip before you start.</div>
+    <div class="card"><b>Watch the end point</b><br>Pink must stay after swirling, not just flash.</div>
+    <div class="card"><b>Plan your time</b><br>Keep 15 minutes for the Record book at the end.</div>
+  </div>
+  <h3>Hands-on fixes</h3>
+  <ul>
+    <li>Nothing happens: check the item is held (click it again to drop, then pick up).</li>
+    <li>Flame will not light: open the gas knob, then press <kbd>L</kbd>.</li>
+    <li>Screen looks too dark: lower the quality in Settings.</li>
+  </ul>
+</section>
+
+<!-- 15 GLOSSARY -->
+<section class="page" id="glossary">
+  <a class="back" href="#contents">↑ Back to contents</a>
+  <div class="chap-no">Chapter 13</div>
+  <h2>Glossary</h2>
+  <table class="glossary">
+    <tr><td>Burette (bürette)</td><td>A long glass tube with a tap, used to pour out a measured volume. Read it from the top down.</td></tr>
+    <tr><td>Concordant (concordant)</td><td>Two readings that agree closely (within 0.1 mL).</td></tr>
+    <tr><td>End point (end point)</td><td>The moment the colour changes and the titration stops.</td></tr>
+    <tr><td>FAS (ferrous ammonium sulphate)</td><td>A standard solution used in C1.</td></tr>
+    <tr><td>Focal length (focal length)</td><td>Distance from a lens or mirror to where parallel light meets.</td></tr>
+    <tr><td>Meniscus (meniscus)</td><td>The curved top of a liquid in a tube. Read at its bottom.</td></tr>
+    <tr><td>Molarity (molarity)</td><td>Moles of solute per litre of solution, in mol/L (M).</td></tr>
+    <tr><td>Refractive index (refractive index)</td><td>How much a material bends light.</td></tr>
+    <tr><td>Resistivity (resistivity)</td><td>A property of a material that says how strongly it resists current.</td></tr>
+    <tr><td>Simulation (simulation)</td><td>A computer model that acts like a real lab.</td></tr>
+    <tr><td>Standard solution (standard solution)</td><td>A solution whose exact concentration is known.</td></tr>
+    <tr><td>Unknown (unknown)</td><td>The substance or value you must find in an experiment.</td></tr>
+  </table>
+</section>
+
+</body></html>
